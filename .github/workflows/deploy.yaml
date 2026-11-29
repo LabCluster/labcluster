@@ -23,7 +23,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: {ref: "${{ env.SHA }}"}
-      - uses: azure/setup-kubectl@v4
+      - uses: azure/setup-kubectl@v5
         with: {version: v1.34.2}
       - name: Pin the overlay to this commit's images
         working-directory: deploy/overlays/production
