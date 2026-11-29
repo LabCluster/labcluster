@@ -3,7 +3,7 @@ module github.com/labcluster/labcluster
 go 1.24.7
 
 require (
-	github.com/lib/pq v1.10.9
+	github.com/lib/pq v1.12.3
 	github.com/russross/blackfriday/v2 v2.1.0
 	golang.org/x/oauth2 v0.27.0
 	k8s.io/api v0.34.2
