@@ -98,22 +98,22 @@ The public instance at labcluster.dev runs on the lowest-cost combination that m
 
 | Piece | Choice | Cost |
 | --- | --- | --- |
-| Cluster | GKE Standard, one zonal cluster in `us-east4-a`, GKE Dataplane V2 (NetworkPolicy always on) | Cluster fee covered by GKE's free tier (one zonal or Autopilot cluster per billing account) |
+| Cluster | GKE Standard, one zonal cluster in `us-east5-a` (Columbus, Ohio), GKE Dataplane V2 (NetworkPolicy always on) | Cluster fee covered by GKE's free tier (one zonal or Autopilot cluster per billing account) |
 | Nodes | One autoscaled node pool of Spot VMs, `e2-standard-4`, 1 to 3 nodes | Spot price, up to 91% below on-demand |
-| Postgres | Neon, region `aws-us-east-1` (the same metro as `us-east4`) | Free plan; scales to zero when idle |
+| Postgres | Neon, region `aws-us-east-2` (Ohio, the same area as `us-east5`) | Free plan; scales to zero when idle |
 | Edge | Cloudflare Tunnel on the free plan | Free |
 
 Spot VMs can be reclaimed at any time. A reclaimed node ends the sessions on it (learners start a new one) and the website reschedules within a minute or two; the cluster autoscaler replaces the node. For guaranteed uptime add a small on-demand node pool for `labcluster-system`.
 
 ```sh
 gcloud container clusters create labcluster \
-  --zone us-east4-a --release-channel regular --enable-dataplane-v2 \
+  --zone us-east5-a --release-channel regular --enable-dataplane-v2 \
   --spot --machine-type e2-standard-4 --disk-size 50 \
   --num-nodes 1 --enable-autoscaling --min-nodes 1 --max-nodes 3
-gcloud container clusters get-credentials labcluster --zone us-east4-a
+gcloud container clusters get-credentials labcluster --zone us-east5-a
 ```
 
-In Neon, create a project in AWS US East (N. Virginia) and copy its connection string (with `sslmode=require`) as `DATABASE_URL`. The website closes idle database connections after a minute and its readiness probe does not query the database, so Neon's compute can suspend when nobody is using the site.
+In Neon, create a project in AWS US East (Ohio), create a database `labcluster` on the `production` branch, and copy its direct (not pooled) connection string with `sslmode=require` as `DATABASE_URL`. The website closes idle database connections after a minute and its readiness probe does not query the database, so Neon's compute can suspend when nobody is using the site.
 
 ## Configuration reference
 
