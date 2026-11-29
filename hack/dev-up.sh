@@ -8,7 +8,12 @@ BIN=${BIN:-$PWD/bin}
 [ -x "$BIN/kwokctl" ] || hack/fetch-bins.sh "$BIN"
 go build -o "$BIN/labcluster" ./cmd/labcluster
 
-if ! docker ps --format '{{.Names}}' | grep -q '^labcluster-pg$'; then
+# Postgres: the Neon branch in .env.local (written by `neon env pull` / `neon deploy`) when
+# there is one, else a local container. The app reads DATABASE_URL either way.
+if [ -f .env.local ] && grep -q '^DATABASE_URL=' .env.local; then
+  set -a; . ./.env.local; set +a
+  echo "using Neon branch ${NEON_BRANCH:-?} from .env.local"
+elif ! docker ps --format '{{.Names}}' | grep -q '^labcluster-pg$'; then
   docker run -d --name labcluster-pg -p 127.0.0.1:5432:5432 \
     -e POSTGRES_USER=labcluster -e POSTGRES_HOST_AUTH_METHOD=trust postgres:18 >/dev/null
   until docker exec labcluster-pg pg_isready -q; do sleep 1; done

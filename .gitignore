@@ -4,3 +4,6 @@
 # local credentials
 *.kubeconfig
 .env
+.neon
+node_modules/
+.env.local
