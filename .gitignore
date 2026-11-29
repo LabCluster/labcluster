@@ -7,3 +7,7 @@
 .neon
 node_modules/
 .env.local
+
+# design working material (screenshots, mockups); the design record is DESIGN.md and .impeccable/design.json
+.impeccable/review/
+.impeccable/mocks/

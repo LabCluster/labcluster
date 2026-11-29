@@ -1,5 +1,7 @@
 package labspec
 
+import "strings"
+
 // Track groups labs into a learning path.
 type Track struct {
 	ID    string
@@ -29,12 +31,13 @@ func LookupTrack(id string) (Track, bool) {
 
 // Catalog is the loaded set of labs.
 type Catalog struct {
-	Labs []*Lab
-	byID map[string]*Lab
+	Labs    []*Lab
+	Authors map[string]*Author // lower-case login -> profile from labs/_authors
+	byID    map[string]*Lab
 }
 
 func NewCatalog(labs []*Lab) *Catalog {
-	c := &Catalog{Labs: labs, byID: map[string]*Lab{}}
+	c := &Catalog{Labs: labs, Authors: map[string]*Author{}, byID: map[string]*Lab{}}
 	for _, l := range labs {
 		c.byID[l.ID] = l
 	}
@@ -42,6 +45,26 @@ func NewCatalog(labs []*Lab) *Catalog {
 }
 
 func (c *Catalog) Get(id string) (*Lab, bool) { l, ok := c.byID[id]; return l, ok }
+
+// LabsBy returns every lab and playground that credits login, in catalogue order.
+func (c *Catalog) LabsBy(login string) []*Lab {
+	var out []*Lab
+	for _, l := range c.Labs {
+		for _, a := range l.Authors {
+			if strings.EqualFold(a, login) {
+				out = append(out, l)
+				break
+			}
+		}
+	}
+	return out
+}
+
+// Author returns login's profile, if they wrote one.
+func (c *Catalog) Author(login string) (*Author, bool) {
+	a, ok := c.Authors[strings.ToLower(login)]
+	return a, ok
+}
 
 // Scored returns the labs that count towards the leaderboard (everything but playgrounds),
 // in track order; with a track id, only that track.

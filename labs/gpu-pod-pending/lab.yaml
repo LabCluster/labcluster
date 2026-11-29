@@ -1,5 +1,6 @@
 id: gpu-pod-pending
 title: Pod Pending on nvidia.com/gpu
+authors: [prianshu-git]
 summary: An inference Deployment asks for more GPUs than any node has, then a GPU quota deadlocks the rollout.
 track: 2-gpu-scheduling
 format: scenario

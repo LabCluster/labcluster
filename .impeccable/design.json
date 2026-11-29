@@ -1,0 +1,483 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-30T00:00:00Z",
+  "title": "Design System: LabCluster",
+  "extensions": {
+    "colorMeta": {
+      "cleanroom": {
+        "role": "neutral",
+        "displayName": "Cleanroom",
+        "canonical": "#0a0b10",
+        "tonalRamp": [
+          "#05060a",
+          "#0a0b10",
+          "#101219",
+          "#171a23",
+          "#232738",
+          "#3a3f58",
+          "#8d94a3",
+          "#c2c8d4"
+        ]
+      },
+      "cleanroom-surface": {
+        "role": "neutral",
+        "displayName": "Cleanroom Surface",
+        "canonical": "#101219"
+      },
+      "cleanroom-surface-2": {
+        "role": "neutral",
+        "displayName": "Cleanroom Surface 2",
+        "canonical": "#171a23"
+      },
+      "cleanroom-border": {
+        "role": "neutral",
+        "displayName": "Cleanroom Hairline",
+        "canonical": "rgba(222,228,240,.1)"
+      },
+      "cleanroom-border-2": {
+        "role": "neutral",
+        "displayName": "Cleanroom Hairline Strong",
+        "canonical": "rgba(222,228,240,.2)"
+      },
+      "cleanroom-ink": {
+        "role": "primary",
+        "displayName": "Cleanroom Ink",
+        "canonical": "#f2f4f8",
+        "tonalRamp": [
+          "#3a3d44",
+          "#5a5e68",
+          "#8d94a3",
+          "#a9afbc",
+          "#c2c8d4",
+          "#d9dde6",
+          "#f2f4f8",
+          "#ffffff"
+        ]
+      },
+      "cleanroom-ink-2": {
+        "role": "neutral",
+        "displayName": "Cleanroom Ink 2",
+        "canonical": "#c2c8d4"
+      },
+      "cleanroom-muted": {
+        "role": "neutral",
+        "displayName": "Cleanroom Muted",
+        "canonical": "#8d94a3"
+      },
+      "sheen-violet": {
+        "role": "secondary",
+        "displayName": "Spectral Violet",
+        "canonical": "#8a7dff",
+        "tonalRamp": [
+          "#1f1a4d",
+          "#2f2873",
+          "#433a9e",
+          "#5a4fcc",
+          "#8a7dff",
+          "#a79eff",
+          "#c7c1ff",
+          "#e6e3ff"
+        ]
+      },
+      "sheen-teal": {
+        "role": "secondary",
+        "displayName": "Spectral Teal (pass)",
+        "canonical": "#4fd1c5",
+        "tonalRamp": [
+          "#0e302d",
+          "#16504b",
+          "#1f7069",
+          "#2a9a90",
+          "#4fd1c5",
+          "#8af0e6",
+          "#b6f6ef",
+          "#e2fcf9"
+        ]
+      },
+      "sheen-silver": {
+        "role": "secondary",
+        "displayName": "Spectral Silver",
+        "canonical": "#d9dde6",
+        "tonalRamp": [
+          "#2b2e35",
+          "#474b55",
+          "#666b77",
+          "#8a8f9b",
+          "#b3b8c3",
+          "#d9dde6",
+          "#e8eaf0",
+          "#f6f7fa"
+        ]
+      },
+      "fault-amber": {
+        "role": "tertiary",
+        "displayName": "Fault Amber",
+        "canonical": "#ffb547",
+        "tonalRamp": [
+          "#3d2506",
+          "#63400f",
+          "#8f5c15",
+          "#c97f1d",
+          "#ffb547",
+          "#ffcd7a",
+          "#ffe0ad",
+          "#fff3de"
+        ]
+      },
+      "app-bg": {
+        "role": "neutral",
+        "displayName": "App White",
+        "canonical": "#ffffff"
+      },
+      "app-surface": {
+        "role": "neutral",
+        "displayName": "App Surface",
+        "canonical": "#f8fafc"
+      },
+      "app-surface-2": {
+        "role": "neutral",
+        "displayName": "App Surface 2",
+        "canonical": "#f1f5f9"
+      },
+      "app-border": {
+        "role": "neutral",
+        "displayName": "App Border",
+        "canonical": "#e2e8f0"
+      },
+      "app-border-2": {
+        "role": "neutral",
+        "displayName": "App Border Strong",
+        "canonical": "#cbd5e1"
+      },
+      "app-ink": {
+        "role": "neutral",
+        "displayName": "Slate Ink",
+        "canonical": "#0f172a",
+        "tonalRamp": [
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#475569",
+          "#64748b",
+          "#94a3b8",
+          "#cbd5e1",
+          "#f1f5f9"
+        ]
+      },
+      "app-ink-2": {
+        "role": "neutral",
+        "displayName": "Slate Ink 2",
+        "canonical": "#334155"
+      },
+      "app-muted": {
+        "role": "neutral",
+        "displayName": "Slate Muted",
+        "canonical": "#64748b"
+      },
+      "app-accent": {
+        "role": "primary",
+        "displayName": "Indigo Accent",
+        "canonical": "#4f46e5",
+        "tonalRamp": [
+          "#1e1b4b",
+          "#312e81",
+          "#3730a3",
+          "#4338ca",
+          "#4f46e5",
+          "#818cf8",
+          "#c7d2fe",
+          "#eef2ff"
+        ]
+      },
+      "app-accent-2": {
+        "role": "primary",
+        "displayName": "Indigo Accent Deep",
+        "canonical": "#4338ca"
+      },
+      "app-accent-soft": {
+        "role": "primary",
+        "displayName": "Indigo Mist",
+        "canonical": "#eef2ff"
+      },
+      "app-ok": {
+        "role": "neutral",
+        "displayName": "App Pass",
+        "canonical": "#059669"
+      },
+      "app-warn": {
+        "role": "neutral",
+        "displayName": "App Warn",
+        "canonical": "#b45309"
+      },
+      "app-err": {
+        "role": "neutral",
+        "displayName": "App Error",
+        "canonical": "#dc2626"
+      },
+      "terminal": {
+        "role": "neutral",
+        "displayName": "Terminal",
+        "canonical": "#0b1020"
+      },
+      "terminal-ink": {
+        "role": "neutral",
+        "displayName": "Terminal Ink",
+        "canonical": "#d6deeb"
+      },
+      "flow-ground": {
+        "role": "neutral",
+        "displayName": "Flow Ground",
+        "canonical": "#0b0e12"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "One hero headline per wafer page; page heads use clamp(38px,4.4vw,60px)."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Wafer section heads, max 22ch, balanced."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Glass card, step and die-card titles."
+      },
+      "lede": {
+        "displayName": "Lede",
+        "purpose": "The sentence under a wafer headline, max 30ch."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Wafer running text in ink-2."
+      },
+      "label-mono": {
+        "displayName": "Label Mono",
+        "purpose": "Die coordinates only; counts use mono at 17px/500 with tabular numerals."
+      },
+      "app-display": {
+        "displayName": "App Display",
+        "purpose": "App and docs page titles (system stack)."
+      },
+      "app-body": {
+        "displayName": "App Body",
+        "purpose": "App and docs running text."
+      },
+      "app-mono": {
+        "displayName": "App Mono",
+        "purpose": "Terminal, code blocks, timers."
+      }
+    },
+    "shadows": [
+      {
+        "name": "glass",
+        "value": "0 1px 0 rgba(255,255,255,.18) inset, 0 -1px 0 rgba(255,255,255,.03) inset, 0 30px 60px -30px rgba(0,0,0,.9)",
+        "purpose": "Every glass card and the die card on wafer pages."
+      },
+      {
+        "name": "pill-primary",
+        "value": "0 1px 0 rgba(255,255,255,.8) inset, 0 12px 28px -12px rgba(217,221,230,.55)",
+        "purpose": "White primary pill at rest."
+      },
+      {
+        "name": "pill-primary-hover",
+        "value": "0 1px 0 rgba(255,255,255,.8) inset, 0 16px 36px -12px rgba(217,221,230,.75)",
+        "purpose": "White primary pill on hover (fine pointers)."
+      },
+      {
+        "name": "die-fault-glow",
+        "value": "0 6px 24px -6px rgba(255,181,71,.7)",
+        "purpose": "Fail mini-die only."
+      },
+      {
+        "name": "die-pass-glow",
+        "value": "0 6px 24px -6px rgba(79,209,197,.6)",
+        "purpose": "Pass mini-die only."
+      },
+      {
+        "name": "app-ambient",
+        "value": "0 1px 2px rgba(15,23,42,.05), 0 4px 16px rgba(15,23,42,.05)",
+        "purpose": "App cards, headshot, mobile menu."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-house",
+        "value": "cubic-bezier(.23,1,.32,1)",
+        "purpose": "Wafer pages: buttons, card lifts, reveals, die-card swap."
+      },
+      {
+        "name": "press",
+        "value": "transform: scale(.97) over 80ms",
+        "purpose": "Pill buttons; linked glass cards press to .985."
+      },
+      {
+        "name": "probe-sweep",
+        "value": "2200ms, ease-out quad, serpentine rows",
+        "purpose": "The wafer probe on load; the one authored moment."
+      },
+      {
+        "name": "die-breathe",
+        "value": "sin(t/600ms), 0.85 to 1.0, stops after 12s",
+        "purpose": "Selected amber lab die."
+      },
+      {
+        "name": "sheen-follow",
+        "value": "lerp 0.12 per frame toward pointer/scroll",
+        "purpose": "Thin-film sheen tracking the light."
+      },
+      {
+        "name": "die-swap",
+        "value": "320ms, translateY(6px) and fade in",
+        "purpose": "Die card content when the lab changes."
+      },
+      {
+        "name": "reveal",
+        "value": "from opacity .35, translateY(16px); opacity 500ms, transform 600ms; stagger 60ms to 240ms",
+        "purpose": "Below-the-fold [data-reveal] items only, once."
+      },
+      {
+        "name": "flow-run",
+        "value": "stroke-dashoffset loop, 1.4s linear",
+        "purpose": "Docs diagram connectors; off under reduced motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "phone",
+        "value": "640px"
+      },
+      {
+        "name": "narrow",
+        "value": "1000px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Pill",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The main action on wafer pages: a white-to-silver pill that presses to .97.",
+      "html": "<div class=\"ds-ground\"><button class=\"ds-pill-primary\">Start a lab</button></div>",
+      "css": ".ds-ground{background:#0a0b10;padding:24px;font-family:'Hanken Grotesk',ui-sans-serif,system-ui,sans-serif} .ds-pill-primary{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:11px 22px;border:1px solid transparent;border-radius:99px;font:600 15px/1 'Hanken Grotesk',ui-sans-serif,system-ui,sans-serif;letter-spacing:-.01em;color:#0a0b10;background:linear-gradient(180deg,#fff,#e4e7ee);box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 12px 28px -12px rgba(217,221,230,.55);cursor:pointer;transition:transform .16s cubic-bezier(.23,1,.32,1),background .2s,box-shadow .25s cubic-bezier(.23,1,.32,1)} .ds-pill-primary:hover{background:#fff;box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 16px 36px -12px rgba(217,221,230,.75)} .ds-pill-primary:active{transform:scale(.97);transition-duration:.08s} .ds-pill-primary:focus-visible{outline:2px solid #d9dde6;outline-offset:3px}"
+    },
+    {
+      "name": "Glass Pill",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Secondary action on wafer pages: translucent glass pill.",
+      "html": "<div class=\"ds-ground\"><button class=\"ds-pill-glass\">Read the docs</button></div>",
+      "css": ".ds-ground{background:#0a0b10;padding:24px} .ds-pill-glass{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:11px 22px;border:1px solid rgba(222,228,240,.2);border-radius:99px;font:600 15px/1 'Hanken Grotesk',ui-sans-serif,system-ui,sans-serif;letter-spacing:-.01em;color:#f2f4f8;background:rgba(255,255,255,.06);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);cursor:pointer;transition:transform .16s cubic-bezier(.23,1,.32,1),background .2s} .ds-pill-glass:hover{background:rgba(255,255,255,.11)} .ds-pill-glass:active{transform:scale(.97);transition-duration:.08s} .ds-pill-glass:focus-visible{outline:2px solid #d9dde6;outline-offset:3px}"
+    },
+    {
+      "name": "Glass Card",
+      "kind": "card",
+      "refersTo": "glass-card",
+      "description": "The one card material on wafer pages, with a pass mini-die step marker.",
+      "html": "<div class=\"ds-ground\"><a href=\"#\" class=\"ds-glass\"><span class=\"ds-die ds-die-pass\"></span><h3>Graded on the spot</h3><p>Visible and hidden checks. Shortcuts don't pass.</p></a></div>",
+      "css": ".ds-ground{background:radial-gradient(600px 300px at 70% 30%,#161a26 0,#0a0b10 70%);padding:32px;font-family:'Hanken Grotesk',ui-sans-serif,system-ui,sans-serif} .ds-glass{display:block;max-width:320px;padding:28px;border-radius:22px;border:1px solid rgba(255,255,255,.12);background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.025));-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);box-shadow:0 1px 0 rgba(255,255,255,.18) inset,0 -1px 0 rgba(255,255,255,.03) inset,0 30px 60px -30px rgba(0,0,0,.9);color:#f2f4f8;text-decoration:none;transition:transform .2s cubic-bezier(.23,1,.32,1),border-color .25s,background .25s} .ds-glass:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.22);background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.035))} .ds-glass:active{transform:scale(.985);transition-duration:.08s} .ds-glass:focus-visible{outline:2px solid #d9dde6;outline-offset:3px} .ds-glass h3{margin:18px 0 8px;font-size:20px;font-weight:600;letter-spacing:-.02em} .ds-glass p{margin:0;color:#c2c8d4;font-size:17px;line-height:1.6} .ds-die{display:block;width:44px;height:44px;border-radius:9px} .ds-die-pass{background:linear-gradient(135deg,#8af0e6,#4fd1c5 55%,#2a9a90);box-shadow:inset 0 0 0 1px rgba(255,255,255,.4),inset 0 0 0 7px rgba(10,11,16,.35),0 6px 24px -6px rgba(79,209,197,.6)}"
+    },
+    {
+      "name": "Die Card",
+      "kind": "custom",
+      "refersTo": "die-card",
+      "description": "Glass card on the wafer naming the selected failing lab, with a mono amber die coordinate.",
+      "html": "<div class=\"ds-ground\"><a href=\"#\" class=\"ds-diecard\"><span class=\"ds-coord\">die 12 \u00b7 failed probe</span><b>A GPU pod that will not schedule</b><span class=\"ds-meta\">Intermediate \u00b7 25 min</span><span class=\"ds-go\">Start</span></a></div>",
+      "css": ".ds-ground{background:#0a0b10;padding:32px;font-family:'Hanken Grotesk',ui-sans-serif,system-ui,sans-serif} .ds-diecard{display:flex;flex-direction:column;gap:6px;width:340px;max-width:100%;padding:22px 24px;border-radius:22px;border:1px solid rgba(255,255,255,.12);background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.025));-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);box-shadow:0 1px 0 rgba(255,255,255,.18) inset,0 30px 60px -30px rgba(0,0,0,.9);color:#f2f4f8;text-decoration:none} .ds-diecard:focus-visible{outline:2px solid #d9dde6;outline-offset:3px} .ds-coord{font:400 12.5px 'JetBrains Mono',ui-monospace,Menlo,monospace;letter-spacing:.02em;color:#ffb547} .ds-diecard b{font-size:20px;font-weight:600;letter-spacing:-.02em;line-height:1.25} .ds-meta{font-size:14px;color:#8d94a3} .ds-go{margin-top:10px;font-weight:600;font-size:15px} .ds-go:after{content:' \\2192';display:inline-block;transition:transform .2s cubic-bezier(.23,1,.32,1)} .ds-diecard:hover .ds-go:after{transform:translateX(4px)}"
+    },
+    {
+      "name": "Glass Nav",
+      "kind": "nav",
+      "refersTo": "glass-nav",
+      "description": "Wafer-page header: blurred cleanroom bar with pill nav items.",
+      "html": "<nav class=\"ds-nav\"><span class=\"ds-brand\">LabCluster</span><a href=\"#\" aria-current=\"page\">Labs</a><a href=\"#\">Leaderboard</a><a href=\"#\">Docs</a></nav>",
+      "css": ".ds-nav{display:flex;align-items:center;gap:4px;height:64px;padding:0 24px;background:rgba(10,11,16,.6);-webkit-backdrop-filter:saturate(170%) blur(20px);backdrop-filter:saturate(170%) blur(20px);border-bottom:1px solid rgba(222,228,240,.1);font-family:'Hanken Grotesk',ui-sans-serif,system-ui,sans-serif} .ds-brand{font-weight:700;font-size:18px;letter-spacing:-.02em;color:#f2f4f8;margin-right:24px} .ds-nav a{display:flex;align-items:center;height:36px;padding:0 14px;border-radius:99px;color:#c2c8d4;font-weight:500;font-size:15px;text-decoration:none;transition:background .2s,color .2s} .ds-nav a:hover{color:#f2f4f8;background:rgba(255,255,255,.08)} .ds-nav a[aria-current]{background:rgba(255,255,255,.1);color:#f2f4f8} .ds-nav a:focus-visible{outline:2px solid #d9dde6;outline-offset:3px}"
+    },
+    {
+      "name": "State Chips (wafer)",
+      "kind": "chip",
+      "refersTo": "chip-fault",
+      "description": "Achromatic chip by default; amber only for a fault, teal only for a pass.",
+      "html": "<div class=\"ds-ground\"><span class=\"ds-chip\">Beginner</span> <span class=\"ds-chip ds-chip-fault\">Fault</span> <span class=\"ds-chip ds-chip-pass\">Done</span></div>",
+      "css": ".ds-ground{background:#0a0b10;padding:24px;font-family:'Hanken Grotesk',ui-sans-serif,system-ui,sans-serif} .ds-chip{display:inline-block;font-size:12.5px;font-weight:500;padding:2px 10px;border-radius:99px;color:#f2f4f8;background:rgba(255,255,255,.07);border:1px solid rgba(222,228,240,.1)} .ds-chip-fault{color:#ffb547;background:rgba(255,181,71,.12);border-color:rgba(255,181,71,.3)} .ds-chip-pass{color:#4fd1c5;background:rgba(79,209,197,.12)}"
+    },
+    {
+      "name": "App Primary Button",
+      "kind": "button",
+      "refersTo": "app-button-primary",
+      "description": "App register primary action: indigo, 10px radius.",
+      "html": "<button class=\"ds-app-btn\">Grade</button> <button class=\"ds-app-btn ds-app-btn-secondary\">Hint</button>",
+      "css": ".ds-app-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;border-radius:10px;font:600 15px ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;padding:10px 18px;cursor:pointer;color:#fff;background:#4f46e5;transition:background .15s,border-color .15s} .ds-app-btn:hover{background:#4338ca} .ds-app-btn:focus-visible{outline:2px solid #4f46e5;outline-offset:2px} .ds-app-btn-secondary{color:#0f172a;background:#fff;border-color:#cbd5e1} .ds-app-btn-secondary:hover{background:#f1f5f9}"
+    },
+    {
+      "name": "App Card",
+      "kind": "card",
+      "refersTo": "app-card",
+      "description": "App register lab card: white, hairline, faint ambient shadow, lifts on hover.",
+      "html": "<a href=\"#\" class=\"ds-app-card\"><span class=\"ds-app-track\">GPU scheduling</span><h3>Pending GPU pod</h3><p>A pod requests a GPU no node can give.</p><span class=\"ds-app-chip\">intermediate</span></a>",
+      "css": ".ds-app-card{display:flex;flex-direction:column;gap:8px;max-width:320px;padding:22px;background:#fff;border:1px solid #e2e8f0;border-radius:12px;box-shadow:0 1px 2px rgba(15,23,42,.05),0 4px 16px rgba(15,23,42,.05);color:#0f172a;text-decoration:none;font:16px/1.6 ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;transition:border-color .15s,transform .15s} .ds-app-card:hover{border-color:#4f46e5;transform:translateY(-2px)} .ds-app-card:focus-visible{outline:2px solid #4f46e5;outline-offset:2px} .ds-app-card h3{margin:0;font-size:19px;line-height:1.2;letter-spacing:-.015em} .ds-app-card p{margin:0;color:#334155} .ds-app-track{font-size:12.5px;font-weight:600;color:#4f46e5} .ds-app-chip{align-self:flex-start;font-size:12.5px;font-weight:500;color:#1e40af;background:#dbeafe;border-radius:99px;padding:2px 10px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Silicon Wafer",
+    "overview": "Every lab is a die on one silicon wafer, and one die has failed probe. The static pages (home, about, contribute, 404) are a cleanroom: near-black space under cool white light, where colour lives only in the silicon and in the light catching it, and the text stays achromatic. A physical wafer with a thin-film spectral sheen (violet, teal, silver) turns with the pointer and the scroll; its dies sit in a strict grid. Over it float pieces of Apple-style liquid glass, and controls are soft pills that give way under the finger.\n\nLabCluster has two registers and both are binding. The Silicon Wafer register is scoped entirely under body.lux and covers the persuasive and personal pages. The App register is the deployed light system on :root: white ground, slate ink, indigo accent, system fonts, 12px cards. It runs the working surfaces (labs, lab, workspace, playground, leaderboard, profile) and the docs, and it stays as shipped; new work on those pages extends it rather than importing the wafer.\n\nMotion is one authored moment and quiet elsewhere: the probe sweep on load, then only small, interruptible feedback. Content is visible by default; nothing waits on decoration.",
+    "keyCharacteristics": [
+      "Cleanroom dark ground (#0a0b10) with achromatic ink; colour confined to the wafer sheen and to state.",
+      "Amber is a fault, teal is a pass. Nothing else uses them for meaning.",
+      "One glass material for every card on the cleanroom, with a bright top edge and a long soft drop.",
+      "Pill controls, 44px minimum, 0.97 press scale.",
+      "Hanken Grotesk for voice; JetBrains Mono only for measurements, die coordinates, counts and code.",
+      "App pages keep the deployed light system unchanged."
+    ],
+    "rules": [
+      {
+        "name": "The Amber Means Failure Rule",
+        "body": "Fault Amber marks a failed die or a fault and nothing else. Teal marks a pass. Neither is used for decoration, emphasis or category.",
+        "section": "colors"
+      },
+      {
+        "name": "The Achromatic Text Rule",
+        "body": "On wafer pages, text is ink, ink-2 or muted. Colour lives in the silicon and the light, never in a headline or a link.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Registers Rule",
+        "body": "body.lux tokens never leak into app pages, and app tokens never style a wafer page. A page belongs to exactly one register.",
+        "section": "colors"
+      },
+      {
+        "name": "The Mono Is A Measurement Rule",
+        "body": "JetBrains Mono appears only for die coordinates, counts, ranks, points, timers, kubectl and code. Never for headings, buttons or labels in prose.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Glass Rule",
+        "body": "Wafer pages have one card material: a top-lit translucent gradient (white 7.5% to 2.5%), 24px blur at 160% saturation, a 12% white hairline. Do not invent a second card surface.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Light Is The Glow Rule",
+        "body": "Only the wafer's lab dies, the mini-dies and the primary pill emit light. Cards cast, they do not glow.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do put every wafer-page rule under body.lux, and leave the :root app system as shipped.",
+      "Do keep text achromatic on wafer pages: ink (#f2f4f8), ink-2 (#c2c8d4), muted (#8d94a3).",
+      "Do use the one glass material for cards over the cleanroom, at 22px radius and 28px padding.",
+      "Do make every control a pill at least 44px tall with a 0.97 press.",
+      "Do set measurements, coordinates, counts and code in JetBrains Mono with tabular numerals, and everything else in Hanken Grotesk.",
+      "Do keep content visible by default; arm entrances only for [data-reveal] items below the fold, and draw the wafer once under reduced motion.",
+      "Do keep illustrations as inline SVG with presentation attributes, coloured through the track colour."
+    ],
+    "donts": [
+      "Don't use Fault Amber for anything but a failure or fault, or teal for anything but a pass.",
+      "Don't colour headlines, links or body text with the sheen colours.",
+      "Don't bring wafer glass, pills or dark tokens into labs, lab, workspace, playground, leaderboard, profile or docs.",
+      "Don't add inline styles or scripts; the CSP forbids them.",
+      "Don't animate content into existence above the fold or make the learner wait on decoration.",
+      "Don't add a second hero moment; the probe sweep is the page's one authored motion."
+    ]
+  }
+}

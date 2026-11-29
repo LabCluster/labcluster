@@ -4,23 +4,7 @@ LabCluster is one Go program that is the website, the session controller and the
 
 ## The big picture
 
-```
- browser ──HTTPS──► Cloudflare ──tunnel──► web (labcluster web, 2 replicas) ──► Postgres
-                                             │  creates LabSession objects        users, sessions,
-                                             │  proxies the terminal WebSocket    scores, progress
-                                             ▼
-                          host Kubernetes cluster, namespace labcluster-system
-                                    controller (labcluster controller)
-                                             │ one namespace per session
-                                             ▼
-           namespace lab-<session>: quota · limits · network policies · Pod Security "restricted"
-           ┌───────────────────────────────────────┐    ┌──────────────────────────────┐
-           │ control-plane pod (labcluster          │◄───│ terminal pod (ttyd + kubectl)│
-           │ session-host): kube-apiserver, etcd,  │    └──────────────────────────────┘
-           │ kube-scheduler, kube-controller-      │
-           │ manager, kwok                          │
-           └───────────────────────────────────────┘
-```
+<figure class="flow"><img src="/static/diagrams/architecture.svg" alt="Architecture: the browser reaches the web app through Cloudflare; the web app stores users and scores in Postgres and creates LabSession objects; the controller provisions a namespace per session with a private control plane and a terminal pod, and the web app proxies the terminal WebSocket." width="960" height="440"></figure>
 
 | Layer | Technology | Where in the code |
 | --- | --- | --- |
@@ -37,6 +21,8 @@ LabCluster is one Go program that is the website, the session controller and the
 | Delivery | GitHub Actions, GitHub Container Registry, Kustomize, Cloudflare Tunnel | `.github/workflows`, `deploy/` |
 
 ## The session lifecycle
+
+<figure class="flow"><img src="/static/diagrams/lifecycle.svg" alt="Session lifecycle: start with a quota check, provision in six steps (namespace and guardrails, session cluster, nodes ready, lab setup, fault injected, terminal), work and grade, then end with a final grade and full deletion; only the score is kept in Postgres." width="960" height="300"></figure>
 
 **1. Start.** When a learner presses *Start session*, the website checks their quotas in a single Postgres transaction (one running session, three per 24 hours, and a platform-wide cap, serialised with an advisory lock so concurrent starts cannot overshoot) and records the session. It then creates a `LabSession` object on the host cluster.
 

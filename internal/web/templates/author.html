@@ -1,0 +1,29 @@
+{{define "bodyclass"}}lux{{end}}
+{{define "main"}}
+{{$p := .Data.Person}}{{$a := .Data.Profile}}
+<div class="container about author-page">
+  <p class="crumbs"><a href="/about">Community</a></p>
+  <section class="author-head">
+    <img class="author-avatar" src="{{$p.Avatar}}" alt="" width="112" height="112">
+    <div>
+      <h1>{{if .Data.HasProfile}}{{$a.Name}}{{else}}{{$p.Login}}{{end}}</h1>
+      <p class="author-meta"><a href="https://github.com/{{$p.Login}}" rel="noopener">@{{$p.Login}}</a>{{if .Data.HasProfile}}{{with $a.Location}} · {{.}}{{end}}{{end}}</p>
+      {{if .Data.HasProfile}}
+      <p class="author-bio">{{$a.Bio}}</p>
+      {{with $a.Links}}<ul class="about-links">{{range .}}<li><a href="{{.URL}}" rel="noopener me">{{.Label}}</a></li>{{end}}</ul>{{end}}
+      {{else}}
+      <p class="muted">No profile yet. Authors add one in their lab pull request: <code>labs/_authors/{{$p.Login}}.yaml</code>.</p>
+      {{end}}
+    </div>
+  </section>
+
+  <section class="author-labs" aria-labelledby="labs-h">
+    <h2 id="labs-h">Labs by {{if .Data.HasProfile}}{{$a.Name}}{{else}}{{$p.Login}}{{end}} <span class="count">{{len .Data.Labs}}</span></h2>
+    {{with .Data.Labs}}
+    <div class="card-grid">{{range .}}{{template "labcard" (card . nil)}}{{end}}</div>
+    {{else}}
+    <p class="muted">{{if $p.Commits}}Contributes to the platform itself ({{$p.Commits}} commit{{if ne $p.Commits 1}}s{{end}}). No labs yet.{{else}}No labs yet.{{end}}</p>
+    {{end}}
+  </section>
+</div>
+{{end}}

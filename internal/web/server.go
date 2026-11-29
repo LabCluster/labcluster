@@ -55,6 +55,7 @@ type Server struct {
 	docs   map[string]*docPage
 	points store.LabPoints
 	cache  ttlCache
+	people contributors
 }
 
 type ctxKey int
@@ -106,6 +107,7 @@ func (s *Server) Handler() (http.Handler, error) {
 	mux.HandleFunc("GET /docs/{slug}", s.doc)
 	mux.HandleFunc("GET /resources", s.resources)
 	mux.HandleFunc("GET /about", s.about)
+	mux.HandleFunc("GET /authors/{login}", s.author)
 	mux.HandleFunc("GET /sitemap.xml", s.sitemap)
 	mux.HandleFunc("GET /robots.txt", s.robots)
 	// Console
@@ -281,6 +283,7 @@ func (s *Server) requireUser(h http.HandlerFunc) http.HandlerFunc {
 func (s *Server) funcs() template.FuncMap {
 	return template.FuncMap{
 		"asset":      s.assets.URL,
+		"trackArt":   func(id string) template.HTML { return trackArt[id] },
 		"trackTitle": func(id string) string { t, _ := labspec.LookupTrack(id); return t.Title },
 		"trackNum": func(id string) string {
 			if i := strings.Index(id, "-"); i > 0 {

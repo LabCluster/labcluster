@@ -1,49 +1,46 @@
+{{define "bodyclass"}}lux{{end}}
 {{define "main"}}
-<div class="container about">
-  <section class="about-person">
+<div class="container about community">
+  <section class="community-head">
+    <h1>Built by the people who fix clusters.</h1>
+    <p class="lede-sm">Most engineers never get a GPU node to practise on, so LabCluster gives everyone one, free: a cluster of your own with GPU nodes, a real failure, and a grade. It is open source, every lab comes from an engineer who has debugged that failure for real, and every person here has shaped the platform.</p>
+    <p class="cta"><a class="btn btn-primary" href="/contribute">Write a lab</a> <a class="btn btn-secondary" href="{{.RepoURL}}">{{template "github-icon"}} The repository</a></p>
+  </section>
+
+  <section class="people" aria-labelledby="people-h">
+    <h2 id="people-h">Contributors <span class="count">{{len .Data.People}}</span></h2>
+    {{with .Data.People}}
+    <ul class="people-grid">
+      {{range .}}
+      <li><a class="person" href="/authors/{{.Login}}">
+        <img src="{{.Avatar}}" alt="" width="64" height="64" loading="lazy">
+        <b>{{.Login}}</b>
+        <span>{{if .Labs}}{{.Labs}} lab{{if ne .Labs 1}}s{{end}}{{else if .Commits}}{{.Commits}} commit{{if ne .Commits 1}}s{{end}}{{else}}contributor{{end}}</span>
+      </a></li>
+      {{end}}
+    </ul>
+    {{else}}
+    <p class="muted">The first contributors are on their way. Yours could be the first lab.</p>
+    {{end}}
+  </section>
+
+  <section class="creator" aria-labelledby="creator-h">
+    <h2 id="creator-h" class="visually-hidden">Creator</h2>
     <picture>
       <source srcset="{{asset "prianshu.webp"}}" type="image/webp">
-      <img class="headshot" src="{{asset "prianshu.jpg"}}" alt="Prianshu Mukherjee" width="240" height="240">
+      <img class="headshot-sm" src="{{asset "prianshu.jpg"}}" alt="Prianshu Mukherjee" width="56" height="56">
     </picture>
-    <div>
-      <h1>Prianshu Mukherjee</h1>
-      <p class="role">Creator, Maintainer</p>
-      <p>Prianshu is an AI infrastructure and developer relations engineer who works where Kubernetes meets GPUs. He builds
-        and teaches the platform side of AI: GPU scheduling, Dynamic Resource Allocation, KubeRay, batch workloads and
-        observability on Kubernetes, and turns that work into workshops, demos and long-form technical guides for
-        platform engineers.</p>
-      <p>He has contributed to the cloud-native ecosystem since 2023 through open-source work, technical writing and
-        community events, and co-organises cloud-native meetups in Kolkata, India.</p>
-      <p>He started LabCluster because the fastest way to learn GPU infrastructure is to fix it when it breaks, and most
-        engineers never get a GPU cluster to practise on.</p>
-      <ul class="about-links">
-        <li><a href="https://www.linkedin.com/in/prianshu-mukherjee-238072209" rel="noopener me">LinkedIn</a></li>
-        <li><a href="https://prianshu-404daily.hashnode.dev" rel="noopener me">Blog</a></li>
-        <li><a href="https://github.com/prianshu-git" rel="noopener me">GitHub</a></li>
-      </ul>
-    </div>
+    <p>Started by <a href="/authors/prianshu-git">Prianshu Mukherjee</a>, an AI infrastructure engineer in Kolkata, because the fastest way to learn GPU infrastructure is to fix it when it breaks.</p>
   </section>
 
-  <section class="about-experience">
-    <h2>Experience</h2>
-    <div class="card-grid">
-      <div class="card"><h3>Kubernetes and GPUs</h3><p class="muted">GPU scheduling and sharing, Dynamic Resource Allocation, KubeRay and batch scheduling on Kubernetes, and the observability that keeps them honest.</p></div>
-      <div class="card"><h3>Developer relations</h3><p class="muted">Workshops, talks, proof-of-value demos and technical content that take developers, platform engineers and decision-makers from concept to working setup.</p></div>
-      <div class="card"><h3>Community</h3><p class="muted">Organising and speaking at cloud-native meetups and conferences, and contributing to open-source projects across the cloud-native ecosystem.</p></div>
-    </div>
-  </section>
-
-  <section class="about-project">
-    <h2>About LabCluster</h2>
-    <p>LabCluster is a free, open-source platform for learning Kubernetes and GPU infrastructure by doing. Each lab gives a
-      learner a cluster of their own, a realistic failure and a clear goal, and grades the result automatically.</p>
+  <section class="about-project" aria-labelledby="principles-h">
+    <h2 id="principles-h">What we hold to</h2>
     <ul class="principles">
       <li><b>Free for learners, always.</b> No paid tier and no paywall. The platform stays free by capping usage, not by charging.</li>
       <li><b>Open source.</b> The platform is Apache-2.0 and every lab is CC BY 4.0, in one public repository.</li>
       <li><b>Graded fairly.</b> Visible checks say what success looks like; hidden checks make sure the fix keeps to the rules.</li>
-      <li><b>Built by the community.</b> Labs come from engineers who have fixed these failures for real, and every lab credits its authors.</li>
+      <li><b>Credit where it is due.</b> Every lab names its authors, and every author has a page listing the labs they wrote.</li>
     </ul>
-    <p class="cta"><a class="btn btn-primary" href="/contribute">Contribute</a> <a class="btn btn-secondary" href="/docs/how-it-works">How it is built</a></p>
   </section>
 </div>
 {{end}}

@@ -1,0 +1,13 @@
+name: Prianshu Mukherjee
+bio: >-
+  AI infrastructure and developer relations engineer working where Kubernetes meets GPUs: GPU
+  scheduling, Dynamic Resource Allocation, KubeRay and batch workloads. Co-organises cloud-native
+  meetups in Kolkata, and started LabCluster so engineers can practise on GPU clusters by fixing them.
+location: Kolkata, India
+links:
+  - label: LinkedIn
+    url: https://www.linkedin.com/in/prianshu-mukherjee-238072209
+  - label: Blog
+    url: https://prianshu-404daily.hashnode.dev
+  - label: GitHub
+    url: https://github.com/prianshu-git

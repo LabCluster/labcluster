@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300" font-family="Hanken Grotesk, system-ui, sans-serif">
+<style>
+.n{fill:#141a23;stroke:rgba(233,237,242,.22);stroke-width:1.2}.t{fill:#eef2f6;font-size:14px;font-weight:600}.s{fill:#8d99a7;font-size:11.5px}
+.z{fill:#8d99a7;font-size:12px;letter-spacing:.04em}.zone{fill:none;stroke:rgba(233,237,242,.16);stroke-dasharray:4 5}
+.f{fill:none;stroke-width:2.2;stroke-dasharray:7 9;animation:run 1.4s linear infinite}
+.c1{stroke:#7ab8ff}.c2{stroke:#b7a4ff}.c3{stroke:#5ee0c8}.c4{stroke:#ffb547}.c5{stroke:#ff7ab6}
+.d{fill:#5ee0c8}.dw{fill:#ffb547}
+@keyframes run{to{stroke-dashoffset:-32}}@media (prefers-reduced-motion:reduce){.f{animation:none}}
+</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8d99a7"/></marker></defs>
+<rect class="n" x="20" y="30" width="140" height="70" rx="12"/><text class="t" x="90" y="60" text-anchor="middle">Start</text><text class="s" x="90" y="80" text-anchor="middle">quota check, record</text>
+<rect class="zone" x="200" y="14" width="560" height="190" rx="14"/><text class="z" x="218" y="36">PROVISION · shown live in the workspace</text>
+<g><rect class="n" x="220" y="52" width="170" height="40" rx="9"/><circle class="d" cx="238" cy="72" r="4"/><text class="t" x="252" y="77">Namespace, guardrails</text>
+<rect class="n" x="400" y="52" width="170" height="40" rx="9"/><circle class="d" cx="418" cy="72" r="4"/><text class="t" x="432" y="77">Session cluster</text>
+<rect class="n" x="580" y="52" width="165" height="40" rx="9"/><circle class="d" cx="598" cy="72" r="4"/><text class="t" x="612" y="77">Nodes ready</text>
+<rect class="n" x="220" y="112" width="170" height="40" rx="9"/><circle class="d" cx="238" cy="132" r="4"/><text class="t" x="252" y="137">Lab setup</text>
+<rect class="n" x="400" y="112" width="170" height="40" rx="9"/><circle class="dw" cx="418" cy="132" r="4"/><text class="t" x="432" y="137">Fault injected</text>
+<rect class="n" x="580" y="112" width="165" height="40" rx="9"/><circle class="d" cx="598" cy="132" r="4"/><text class="t" x="612" y="137">Terminal</text></g>
+<path class="f c2" d="M390 72H400M570 72H580"/><path class="f c2" d="M662 92C662 104 305 100 305 112"/><path class="f c4" d="M390 132H400"/><path class="f c2" d="M570 132H580"/>
+<text class="s" x="220" y="186">namespace lab-&lt;session&gt;, quota, limits, default-deny, Pod Security restricted</text>
+<path class="f c1" d="M160 65H220" marker-end="url(#a)"/>
+<rect class="n" x="800" y="30" width="140" height="70" rx="12"/><text class="t" x="870" y="60" text-anchor="middle">Work, grade</text><text class="s" x="870" y="80" text-anchor="middle">checks run on demand</text>
+<path class="f c3" d="M745 132C780 132 770 65 800 65" marker-end="url(#a)"/>
+<rect class="n" x="800" y="200" width="140" height="70" rx="12"/><text class="t" x="870" y="230" text-anchor="middle">End</text><text class="s" x="870" y="250" text-anchor="middle">final grade, delete all</text>
+<path class="f c5" d="M870 100V200" marker-end="url(#a)"/>
+<rect class="n" x="20" y="200" width="300" height="70" rx="12"/><text class="t" x="170" y="230" text-anchor="middle">Kept in Postgres</text><text class="s" x="170" y="250" text-anchor="middle">score and best result per lab, nothing else</text>
+<path class="f c3" d="M800 235H320" marker-end="url(#a)"/>
+</svg>

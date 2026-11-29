@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "internal/web/templates/layout.html"
+        ],
+        "createdAt": "2026-11-29T11:45:02.573Z",
+        "reason": "agent decided: detector could not resolve the {{asset}} stylesheet link and measured browser defaults; real scale is body 17px, h3 20px, h2 46px, h1 74px"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "internal/web/templates/home.html"
+        ],
+        "createdAt": "2026-11-29T17:53:55.580Z",
+        "reason": "Claude: detector cannot resolve the {{asset}} stylesheet in Go templates; rendered scale is h1 84px, h2 50px, h3 21px, body 17px"
+      }
+    ]
+  }
+}

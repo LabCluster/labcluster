@@ -4,6 +4,7 @@ import (
 	"encoding/xml"
 	"fmt"
 	"net/http"
+	"net/url"
 	"sort"
 	"strings"
 	"time"
@@ -25,6 +26,21 @@ func (s *Server) tracks() []trackRow {
 	return rows
 }
 
+// testimonials are the two community quotes the project may show (PRODUCT.md, Evidence on Hand).
+var testimonials = []string{
+	"Learn Kubernetes by doing, not just watching. Having my own cluster makes every lesson hands-on.",
+	"Real-world challenges, hands-on debugging and instant evaluation. Learning infrastructure has never felt this practical.",
+}
+
+// labAuthors lists every author named by a lab or playground in the catalogue.
+func (s *Server) labAuthors() []string {
+	var out []string
+	for _, l := range append(s.Catalog.Scored(""), s.Catalog.Playgrounds()...) {
+		out = append(out, l.Authors...)
+	}
+	return out
+}
+
 func (s *Server) home(w http.ResponseWriter, r *http.Request) {
 	stats, _ := s.cache.get("stats", time.Minute, func() (any, error) { return s.Store.CommunityStats(r.Context()) })
 	top, _ := s.cache.get("top5", 30*time.Second, func() (any, error) {
@@ -39,7 +55,8 @@ func (s *Server) home(w http.ResponseWriter, r *http.Request) {
 		Description: "Free, hands-on labs for Kubernetes and GPU infrastructure. Fix real failures in your own cluster, in the browser, graded automatically.",
 		Data: map[string]any{
 			"Labs": len(scored), "Playgrounds": len(s.Catalog.Playgrounds()), "Tracks": s.tracks(),
-			"Featured": featured, "Stats": stats, "Top": top,
+			"Featured": featured, "Stats": stats, "Top": top, "Contributors": s.people.count(s.Cfg.RepoURL, s.labAuthors()),
+			"Testimonials": testimonials,
 		},
 	})
 }
@@ -205,8 +222,40 @@ func (s *Server) resources(w http.ResponseWriter, r *http.Request) {
 }
 
 func (s *Server) about(w http.ResponseWriter, r *http.Request) {
+	people := s.people.list(s.Cfg.RepoURL, s.labAuthors(), func(login string) bool { _, ok := s.Catalog.Author(login); return ok })
 	s.render(w, r, http.StatusOK, "about", page{Title: "About", Nav: "about",
-		Description: "LabCluster is created and maintained by Prianshu Mukherjee."})
+		Description: "LabCluster is built in the open by the engineers who use it. Meet the people behind the labs.",
+		Data:        map[string]any{"People": people}})
+}
+
+// author shows a contributor's page: their profile from labs/_authors/<login>.yaml when they
+// wrote one, and every lab that credits them. Anyone credited or contributing has a page.
+func (s *Server) author(w http.ResponseWriter, r *http.Request) {
+	login := r.PathValue("login")
+	labs := s.Catalog.LabsBy(login)
+	profile, hasProfile := s.Catalog.Author(login)
+	var person *Person
+	for _, p := range s.people.list(s.Cfg.RepoURL, s.labAuthors(), func(string) bool { return false }) {
+		if strings.EqualFold(p.Login, login) {
+			p := p
+			person = &p
+			break
+		}
+	}
+	if person == nil && !hasProfile {
+		s.notFound(w, r)
+		return
+	}
+	if person == nil {
+		person = &Person{Login: profile.Login, Avatar: "https://avatars.githubusercontent.com/" + url.PathEscape(profile.Login) + "?s=192"}
+	}
+	name := person.Login
+	if hasProfile {
+		name = profile.Name
+	}
+	s.render(w, r, http.StatusOK, "author", page{Title: name, Nav: "about",
+		Description: name + " on LabCluster: the labs they wrote.",
+		Data:        map[string]any{"Person": person, "Profile": profile, "HasProfile": hasProfile, "Labs": labs}})
 }
 
 func (s *Server) robots(w http.ResponseWriter, r *http.Request) {
@@ -219,6 +268,9 @@ func (s *Server) sitemap(w http.ResponseWriter, r *http.Request) {
 		Loc string `xml:"loc"`
 	}
 	paths := []string{"/", "/labs", "/playground", "/leaderboard", "/contribute", "/docs", "/resources", "/about"}
+	for _, a := range s.Catalog.Authors {
+		paths = append(paths, "/authors/"+a.Login)
+	}
 	for _, t := range labspec.Tracks {
 		paths = append(paths, "/labs?track="+t.ID)
 	}

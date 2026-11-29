@@ -31,6 +31,9 @@ func Banner(lab *labspec.Lab) string {
 		lab.Title)
 }
 
+// terminalTheme maps the ANSI palette onto the site's tokens: amber only for faults, green for passes.
+const terminalTheme = `{"background":"#05030a","foreground":"#ece6ff","cursor":"#ff2fb9","selectionBackground":"#4a1e5c","black":"#05030a","red":"#ff7a7a","green":"#4dffc3","yellow":"#ffb547","blue":"#9fd0ff","magenta":"#ff2fb9","cyan":"#2ee6ff","white":"#e3e8ee","brightBlack":"#8d99a7","brightRed":"#ff9a9a","brightGreen":"#6be8b0","brightYellow":"#ffc875","brightBlue":"#bfe0ff","brightMagenta":"#cdbfff","brightCyan":"#bfe0ff","brightWhite":"#ffffff"}`
+
 // LocalTerminal runs ttyd as a local process listening on a unix socket, so it is
 // never reachable except through the web app's authenticated proxy. For local
 // development and single-machine demos.
@@ -65,7 +68,7 @@ export PS1='\[\e[1;36m\]%s\[\e[0m\] \$ '
 alias k=kubectl
 source <(kubectl completion bash) 2>/dev/null; complete -o default -F __start_kubectl k
 cd ~
-printf '\e[1;33m'; fold -s -w 100 %q; printf '\e[0m\n'
+printf '\e[1m'; fold -s -w 100 %q; printf '\e[0m\n'
 `, kc, dir, strings.Join(t.PathDirs, ":"), lab.ID, bannerFile)
 	if err := os.WriteFile(rc, []byte(rcBody), 0o644); err != nil {
 		return "", err
@@ -84,7 +87,7 @@ printf '\e[1;33m'; fold -s -w 100 %q; printf '\e[0m\n'
 	cred := randHex(16)
 	args := []string{"-W", "-i", loopbackIface(), "-p", strconv.Itoa(port), "-c", "lc:" + cred, "-b", BasePath(session), "-O", "-m", "1",
 		"-t", "titleFixed=" + lab.Title, "-t", "fontSize=15", "-t", "disableLeaveAlert=true",
-		"-t", `theme={"background":"#12141c","foreground":"#d6dae4"}`}
+		"-t", "theme=" + terminalTheme}
 	args = append(args, "--", "bash", "--rcfile", rc, "-i") // "--": ttyd would parse bash's -i as its own --interface
 	cmd := exec.Command(t.TTYD, args...)
 	cmd.Dir = dir
@@ -180,7 +183,7 @@ func TerminalObjects(ns, session, image string, lab *labspec.Lab, kubeconfig []b
 					"seccompProfile": map[string]any{"type": "RuntimeDefault"}},
 				"containers": []any{map[string]any{
 					"name": "ttyd", "image": image,
-					"args": []any{"-W", "-p", "7681", "-b", BasePath(session), "-O", "-m", "1", "-t", "titleFixed=" + lab.Title,
+					"args": []any{"-W", "-p", "7681", "-b", BasePath(session), "-O", "-m", "1", "-t", "titleFixed=" + lab.Title, "-t", "theme=" + terminalTheme,
 						"--", "bash", "--rcfile", "/etc/labcluster/bashrc", "-i"},
 					"env": []any{
 						map[string]any{"name": "KUBECONFIG", "value": "/var/run/labcluster/config"},

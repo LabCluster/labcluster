@@ -1,0 +1,10 @@
+# Your author page on LabCluster: copy this file to labs/_authors/<your-github-username>.yaml
+# in the same pull request as your first lab. The page lists every lab whose lab.yaml names you
+# in `authors:`, so it stays up to date as you add labs. Validated by `make validate`.
+name: Your Name                     # required, at most 80 characters
+bio: >-                             # required, at most 600 characters
+  One or two sentences: what you work on, and the kind of failures you have fixed for real.
+location: City, Country             # optional, at most 60 characters
+links:                              # optional, at most 5, https only
+  - label: Blog
+    url: https://example.com

@@ -1,7 +1,7 @@
+{{define "bodyclass"}}lux{{end}}
 {{define "main"}}
 <div class="page-head">
   <div class="container">
-    <p class="eyebrow">Contribute</p>
     <h1>Turn a failure you have fixed into a lab</h1>
     <p class="lede-sm">LabCluster is built in the open by the people who use it. The most valuable contribution is a lab:
       a realistic failure you have debugged, packaged so others can practise it. A lab is YAML and shell, so you do not need
@@ -23,12 +23,13 @@
 
 <section class="section section-alt">
   <div class="container">
-    <div class="section-head"><h2>Your first lab in five steps</h2></div>
+    <div class="section-head"><h2>Your first lab in six steps</h2></div>
     <ol class="steps steps-numbered">
       <li><b>Fork and clone.</b> Or open the repository in GitHub Codespaces: the dev container installs Go and the cluster binaries for you.</li>
       <li><b>Scaffold.</b> <code>make new-lab ID=pvc-pending-no-storageclass TRACK=0-foundations</code> copies the template into <code>labs/</code>.</li>
       <li><b>Write it.</b> Describe the goal, add the manifests that set up and break the cluster, a reference solution, and the checks.</li>
       <li><b>Test it.</b> <code>make validate</code> checks the schema. <code>make lab-test LAB=&lt;id&gt;</code> starts a real cluster, proves the lab starts broken and that your solution scores 100.</li>
+      <li><b>Add your author page.</b> Copy <code>labs/_authors/_template.yaml</code> to <code>labs/_authors/&lt;your-github-username&gt;.yaml</code> and write your name and a short bio. Put your username in the lab's <code>authors:</code> and your page lists the lab at <code>/authors/&lt;username&gt;</code>, and every lab you add after it.</li>
       <li><b>Open a pull request.</b> CI runs the same tests. A maintainer reviews the content for accuracy and clarity, and once merged the lab ships with the next deploy.</li>
     </ol>
 <pre class="code"><code>labs/pvc-pending-no-storageclass/

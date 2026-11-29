@@ -1,5 +1,6 @@
 id: gpu-playground
 title: GPU cluster playground
+authors: [prianshu-git]
 summary: A six-node cluster with A100, L4 and CPU nodes to explore GPU scheduling, taints and quotas freely.
 track: 2-gpu-scheduling
 format: playground

@@ -1,5 +1,6 @@
 id: crashloop-read-the-logs
 title: "CrashLoopBackOff: read the logs first"
+authors: [prianshu-git]
 summary: An API restarts forever after a copy-paste deploy. The logs say why; the fix is already in the namespace.
 track: 0-foundations
 format: scenario

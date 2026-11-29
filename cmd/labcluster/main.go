@@ -147,7 +147,11 @@ func loadCatalog(dir string) (*labspec.Catalog, error) {
 	if len(labs) == 0 {
 		return nil, fmt.Errorf("no labs found in %s", dir)
 	}
-	return labspec.NewCatalog(labs), nil
+	c := labspec.NewCatalog(labs)
+	if c.Authors, err = labspec.LoadAuthors(filepath.Join(dir, "_authors")); err != nil {
+		return nil, err
+	}
+	return c, nil
 }
 
 func ensureCRD(ctx context.Context, host *kube.Clients, path string) error {
@@ -378,6 +382,15 @@ func runValidate(args []string) error {
 	labs, err := labspec.LoadAll(dir)
 	for _, l := range labs {
 		fmt.Printf("ok   %-36s %-14s %-12s %d checks\n", l.ID, l.Format, l.Difficulty, len(l.Checks))
+	}
+	authors, aerr := labspec.LoadAuthors(filepath.Join(dir, "_authors"))
+	for _, a := range authors {
+		fmt.Printf("ok   author %s\n", a.Login)
+	}
+	if err == nil {
+		err = aerr
+	} else if aerr != nil {
+		err = fmt.Errorf("%v\n%v", err, aerr)
 	}
 	return err
 }
