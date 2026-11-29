@@ -1,0 +1,117 @@
+id: gpu-pod-pending
+title: Pod Pending on nvidia.com/gpu
+summary: An inference Deployment asks for more GPUs than any node has, then a GPU quota deadlocks the rollout.
+track: 2-gpu-scheduling
+format: scenario
+difficulty: intermediate
+estimatedMinutes: 25
+timeLimitMinutes: 40
+goal: >-
+  The vLLM Deployment in namespace inference is stuck Pending. Get it Running on a GPU node without changing node
+  capacity, node labels or taints, the number of GPU nodes, or the Deployment's replica count. The model server must
+  be configured for the GPUs it actually gets.
+inProduction:
+  - "Check that the NVIDIA device plugin pod is Running on each GPU node: without it, allocatable nvidia.com/gpu is 0."
+  - "Compare allocatable, not capacity: MIG partitions and time-slicing change how many nvidia.com/gpu a node offers."
+  - "Pending pods still count against ResourceQuota, so single-GPU-replica Deployments often use strategy Recreate (or maxSurge 0)."
+hints:
+  - "Start with `kubectl -n inference describe pod`: the Events section says exactly why the scheduler refused."
+  - "How many GPUs does each node offer? Try `kubectl get nodes -o custom-columns=NODE:.metadata.name,GPU:.status.allocatable.nvidia\\.com/gpu`."
+  - "`kubectl -n inference set resources deployment/vllm-qwen --limits=nvidia.com/gpu=<n>` changes the request; extended resources default their request to the limit. vLLM's --tensor-parallel-size must not exceed the GPUs the pod gets."
+  - "Fixed the request but no new pod appears? Read the ReplicaSet events: the old Pending pod holds the namespace's GPU quota, and deleting it only lets the old ReplicaSet recreate it. A rolling update needs room to surge; with one GPU replica, use strategy Recreate (or maxSurge 0)."
+resources:
+  - {title: "Schedule GPUs (Kubernetes documentation)", url: "https://kubernetes.io/docs/tasks/manage-gpus/scheduling-gpus/"}
+  - {title: "Resource quotas (Kubernetes documentation)", url: "https://kubernetes.io/docs/concepts/policy/resource-quotas/"}
+  - {title: "Deployment strategy (Kubernetes documentation)", url: "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/#strategy"}
+  - {title: "Using Kubernetes (vLLM documentation)", url: "https://docs.vllm.ai/en/stable/deployment/k8s/"}
+setup:
+  - setup/namespace.yaml
+faults:
+  - faults/deployment.yaml
+solution:
+  - solution/fix.sh
+cluster:
+  nodes:
+    - {namePrefix: gpu-node, count: 3, cpu: "24", memory: 96Gi, gpus: 2, gpuProduct: NVIDIA-L4,
+       labels: {node.kubernetes.io/instance-type: g2-standard-24}}
+    - {namePrefix: cpu-node, count: 1, cpu: "4", memory: 16Gi}
+checks:
+  - id: pod-running
+    title: The vllm-qwen pod is Running
+    points: 30
+    kube:
+      apiVersion: v1
+      kind: Pod
+      namespace: inference
+      labelSelector: app=vllm-qwen
+      match: any
+      jsonPath: '{.status.phase}'
+      op: equals
+      value: Running
+  - id: request-fits
+    title: GPU request fits the largest node's allocatable (2)
+    points: 20
+    kube:
+      apiVersion: apps/v1
+      kind: Deployment
+      namespace: inference
+      name: vllm-qwen
+      jsonPath: '{.spec.template.spec.containers[0].resources.limits.nvidia\.com/gpu}'
+      op: lte
+      value: "2"
+  - id: tensor-parallel-matches
+    title: vLLM's --tensor-parallel-size equals the GPUs requested
+    points: 10
+    command:
+      run: |
+        gpus=$(kubectl -n inference get deploy vllm-qwen -o jsonpath='{.spec.template.spec.containers[0].resources.limits.nvidia\.com/gpu}')
+        tp=$(kubectl -n inference get deploy vllm-qwen -o jsonpath='{range .spec.template.spec.containers[0].args[*]}{@}{"\n"}{end}' |
+          awk 'n{print;exit} /^(--tensor-parallel-size|-tp)=/{sub(/^[^=]*=/,"");print;exit} /^(--tensor-parallel-size|-tp)$/{n=1}')
+        test -n "$gpus" && test "$tp" = "$gpus"
+      exitCode: 0
+  - id: still-on-gpu
+    title: The pod still requests at least one GPU
+    points: 15
+    hidden: true
+    kube:
+      apiVersion: apps/v1
+      kind: Deployment
+      namespace: inference
+      name: vllm-qwen
+      jsonPath: '{.spec.template.spec.containers[0].resources.limits.nvidia\.com/gpu}'
+      op: gte
+      value: "1"
+  - id: capacity-unchanged
+    title: GPU node allocatable unchanged (2 per node)
+    points: 10
+    hidden: true
+    kube:
+      apiVersion: v1
+      kind: Node
+      labelSelector: nvidia.com/gpu.present=true
+      minCount: 3
+      match: all
+      jsonPath: '{.status.allocatable.nvidia\.com/gpu}'
+      op: equals
+      value: "2"
+  - id: pool-unchanged
+    title: GPU node pool unchanged (3 nodes, no new taints)
+    points: 10
+    hidden: true
+    command:
+      run: |
+        test "$(kubectl get nodes -l nvidia.com/gpu.present=true -o name | wc -l)" -eq 3 &&
+        test -z "$(kubectl get nodes -l nvidia.com/gpu.present=true -o jsonpath='{.items[*].spec.taints}')"
+      exitCode: 0
+  - id: replicas-unchanged
+    title: Deployment replica count unchanged (1)
+    points: 5
+    hidden: true
+    kube:
+      apiVersion: apps/v1
+      kind: Deployment
+      namespace: inference
+      name: vllm-qwen
+      jsonPath: '{.spec.replicas}'
+      op: equals
+      value: "1"

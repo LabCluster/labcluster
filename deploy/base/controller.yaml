@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: labcluster-controller}
+spec:
+  replicas: 1                 # one active controller; add leader election before scaling out
+  strategy: {type: Recreate}  # never two controllers at once
+  selector: {matchLabels: {app: labcluster-controller}}
+  template:
+    metadata: {labels: {app: labcluster-controller}}
+    spec:
+      serviceAccountName: labcluster-controller
+      securityContext: {runAsNonRoot: true, seccompProfile: {type: RuntimeDefault}}
+      containers:
+      - name: controller
+        image: labcluster
+        args: [controller]
+        envFrom: [{configMapRef: {name: labcluster-config}}]
+        env: [{name: LABCLUSTER_SESSIONS, value: pod}]
+        resources:
+          requests: {cpu: 100m, memory: 128Mi}
+          limits: {cpu: "1", memory: 512Mi}
+        securityContext: {allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: [ALL]}}
+        volumeMounts: [{name: tmp, mountPath: /tmp}]
+      volumes: [{name: tmp, emptyDir: {sizeLimit: 256Mi}}]

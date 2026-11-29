@@ -1,0 +1,26 @@
+# The fault: the Deployment was copied from staging without its database env var.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: orders-api
+  namespace: shop
+  labels: {app: orders-api}
+spec:
+  replicas: 2
+  selector:
+    matchLabels: {app: orders-api}
+  template:
+    metadata:
+      labels: {app: orders-api}
+      annotations:
+        labcluster.dev/requires-env: DATABASE_URL
+    spec:
+      containers:
+      - name: api
+        image: ghcr.io/labcluster/orders-api:1.4.2
+        ports: [{containerPort: 8080, name: http}]
+        env:
+        - {name: LOG_LEVEL, value: info}
+        resources:
+          requests: {cpu: 100m, memory: 128Mi}
+          limits: {cpu: 500m, memory: 256Mi}

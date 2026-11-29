@@ -1,0 +1,64 @@
+{{define "main"}}
+<div class="page-head">
+  <div class="container">
+    <p class="eyebrow">Contribute</p>
+    <h1>Turn a failure you have fixed into a lab</h1>
+    <p class="lede-sm">LabCluster is built in the open by the people who use it. The most valuable contribution is a lab:
+      a realistic failure you have debugged, packaged so others can practise it. A lab is YAML and shell, so you do not need
+      to know Go, and you can build and test one on your laptop or in a browser-based dev environment.</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="/docs/writing-labs">Read the lab guide</a>
+      <a class="btn btn-secondary" href="{{.RepoURL}}">{{template "github-icon"}} Open the repository</a>
+    </div>
+  </div>
+</div>
+
+<div class="container section-tight">
+  <div class="card-grid">
+    <div class="card"><h3>Write a lab</h3><p class="muted">A scenario that starts broken, a guided flow, or a playground. Your GitHub username goes on the lab page.</p><a href="/docs/writing-labs">Lab guide →</a></div>
+    <div class="card"><h3>Improve the platform</h3><p class="muted">The website, console, session controller and grader are one Go program with tests. Pick an issue labelled <i>good first issue</i>.</p><a href="/docs/contributing">Contributor guide →</a></div>
+    <div class="card"><h3>Report or propose</h3><p class="muted">Found a wrong fact, a confusing hint or a bug? Have an idea for a lab you cannot write yourself? Open an issue.</p><a href="{{.RepoURL}}/issues/new/choose">Open an issue →</a></div>
+  </div>
+</div>
+
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-head"><h2>Your first lab in five steps</h2></div>
+    <ol class="steps steps-numbered">
+      <li><b>Fork and clone.</b> Or open the repository in GitHub Codespaces: the dev container installs Go and the cluster binaries for you.</li>
+      <li><b>Scaffold.</b> <code>make new-lab ID=pvc-pending-no-storageclass TRACK=0-foundations</code> copies the template into <code>labs/</code>.</li>
+      <li><b>Write it.</b> Describe the goal, add the manifests that set up and break the cluster, a reference solution, and the checks.</li>
+      <li><b>Test it.</b> <code>make validate</code> checks the schema. <code>make lab-test LAB=&lt;id&gt;</code> starts a real cluster, proves the lab starts broken and that your solution scores 100.</li>
+      <li><b>Open a pull request.</b> CI runs the same tests. A maintainer reviews the content for accuracy and clarity, and once merged the lab ships with the next deploy.</li>
+    </ol>
+<pre class="code"><code>labs/pvc-pending-no-storageclass/
+  lab.yaml          title, goal, cluster, checks, hints, further reading
+  setup/*.yaml      what a healthy cluster looks like before the failure
+  faults/*.yaml     the failure the learner must fix
+  solution/fix.sh   the fix a learner would make; CI runs it
+</code></pre>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container split">
+    <div>
+      <h2>What makes a great lab</h2>
+      <ul class="ticks">
+        <li>It starts from a failure that happens in real clusters, and the goal says what "fixed" means in one or two sentences.</li>
+        <li>The rules are explicit (do not change node capacity, do not delete the quota), and hidden checks enforce them.</li>
+        <li>The reference solution is what a learner would actually do, not the shortest command that passes.</li>
+        <li>Hints climb from "where to look" to "what to change" without giving the answer away in the first one.</li>
+        <li>Three "In production" lines say what is different on a real cluster, and further reading links to official documentation.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Tracks that need labs</h2>
+      <ul class="need-list">
+        {{range .Data.Tracks}}<li><a href="/labs?track={{.ID}}">{{.Title}}</a><span class="muted">{{if .Count}}{{.Count}} lab{{if ne .Count 1}}s{{end}}{{else}}none yet{{end}}</span></li>{{end}}
+      </ul>
+      <p class="muted small">By contributing you agree to the <a href="{{.RepoURL}}/blob/main/CODE_OF_CONDUCT.md">code of conduct</a>. Platform code is Apache-2.0; lab content is CC BY 4.0.</p>
+    </div>
+  </div>
+</section>
+{{end}}

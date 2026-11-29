@@ -1,0 +1,106 @@
+id: crashloop-read-the-logs
+title: "CrashLoopBackOff: read the logs first"
+summary: An API restarts forever after a copy-paste deploy. The logs say why; the fix is already in the namespace.
+track: 0-foundations
+format: scenario
+difficulty: beginner
+estimatedMinutes: 15
+timeLimitMinutes: 30
+goal: >-
+  The orders-api Deployment in namespace shop is stuck in CrashLoopBackOff. Find out why from the logs, and get both
+  replicas Running using the database credentials that already exist in the namespace. Do not paste the
+  connection string into the Deployment.
+inProduction:
+  - "`kubectl logs --previous` shows the output of the last crashed container, which is often where the real error is."
+  - "Restart back-off grows to 5 minutes, so after a fix watch `kubectl rollout status` instead of waiting on the old pods."
+  - "Many teams sync credentials from a secret manager (for example with External Secrets or the Secrets Store CSI Driver) instead of creating Secrets by hand."
+hints:
+  - "Start with `kubectl -n shop get pods`, then `kubectl -n shop logs <pod>`. What does the process say before it exits?"
+  - "The credentials are already in the namespace: `kubectl -n shop get secrets`, then look at the keys in orders-db."
+  - "Reference a Secret key from an env var with valueFrom.secretKeyRef, or `kubectl set env ... --from=secret/<name>`."
+resources:
+  - {title: "Debug Pods (Kubernetes documentation)", url: "https://kubernetes.io/docs/tasks/debug/debug-application/debug-pods/"}
+  - {title: "Distribute credentials securely using Secrets", url: "https://kubernetes.io/docs/tasks/inject-data-application/distribute-credentials-secure/"}
+  - {title: "Container restarts and back-off (Pod lifecycle)", url: "https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/#container-restarts"}
+setup:
+  - setup/namespace.yaml
+faults:
+  - faults/deployment.yaml
+solution:
+  - solution/fix.sh
+cluster:
+  nodes:
+    - {namePrefix: worker, count: 2, cpu: "4", memory: 16Gi}
+  logs:
+    - {namespace: shop, containers: [api], file: logs/orders-api.log}
+checks:
+  - id: env-from-secret
+    title: DATABASE_URL comes from Secret orders-db, key url
+    points: 30
+    kube:
+      apiVersion: apps/v1
+      kind: Deployment
+      namespace: shop
+      name: orders-api
+      jsonPath: '{.spec.template.spec.containers[0].env[?(@.name=="DATABASE_URL")].valueFrom.secretKeyRef.name}/{.spec.template.spec.containers[0].env[?(@.name=="DATABASE_URL")].valueFrom.secretKeyRef.key}'
+      op: equals
+      value: orders-db/url
+  - id: pods-ready
+    title: Both orders-api pods are Running and ready
+    points: 30
+    kube:
+      apiVersion: v1
+      kind: Pod
+      namespace: shop
+      labelSelector: app=orders-api
+      minCount: 2
+      match: all
+      jsonPath: '{.status.containerStatuses[0].ready}'
+      op: equals
+      value: "true"
+  - id: deployment-available
+    title: Deployment reports 2 available replicas
+    points: 20
+    kube:
+      apiVersion: apps/v1
+      kind: Deployment
+      namespace: shop
+      name: orders-api
+      jsonPath: '{.status.availableReplicas}'
+      op: equals
+      value: "2"
+  - id: no-plaintext-secret
+    title: The connection string is not hardcoded in the Deployment
+    points: 10
+    hidden: true
+    kube:
+      apiVersion: apps/v1
+      kind: Deployment
+      namespace: shop
+      name: orders-api
+      jsonPath: '{.spec.template.spec.containers[0].env[?(@.name=="DATABASE_URL")].value}'
+      op: notExists
+  - id: image-unchanged
+    title: Image unchanged (ghcr.io/labcluster/orders-api:1.4.2)
+    points: 5
+    hidden: true
+    kube:
+      apiVersion: apps/v1
+      kind: Deployment
+      namespace: shop
+      name: orders-api
+      jsonPath: '{.spec.template.spec.containers[0].image}'
+      op: equals
+      value: ghcr.io/labcluster/orders-api:1.4.2
+  - id: startup-check-intact
+    title: The start-up check annotation is unchanged
+    points: 5
+    hidden: true
+    kube:
+      apiVersion: apps/v1
+      kind: Deployment
+      namespace: shop
+      name: orders-api
+      jsonPath: '{.spec.template.metadata.annotations.labcluster\.dev/requires-env}'
+      op: equals
+      value: DATABASE_URL

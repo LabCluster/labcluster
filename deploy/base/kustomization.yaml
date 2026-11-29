@@ -1,0 +1,15 @@
+# LabCluster on a host cluster. Apply through an overlay: kubectl apply -k deploy/overlays/production
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: labcluster-system
+resources:
+  - namespace.yaml
+  - labsession-crd.yaml
+  - rbac.yaml
+  - controller.yaml
+  - web.yaml
+  - cloudflared.yaml
+  - networkpolicy.yaml
+labels:
+  - pairs: {app.kubernetes.io/part-of: labcluster}
+    includeSelectors: false

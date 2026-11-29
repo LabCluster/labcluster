@@ -1,0 +1,27 @@
+id: gpu-playground
+title: GPU cluster playground
+summary: A six-node cluster with A100, L4 and CPU nodes to explore GPU scheduling, taints and quotas freely.
+track: 2-gpu-scheduling
+format: playground
+estimatedMinutes: 30
+timeLimitMinutes: 45
+goal: >-
+  There is nothing to fix. Explore how Kubernetes places GPU workloads: request GPUs, fill nodes up, add taints and
+  quotas, pin pods to a GPU model, and read the scheduler's events as you go. Namespaces team-a and team-b are ready.
+hints:
+  - "See every node's GPU model and capacity: `kubectl get nodes -L nvidia.com/gpu.product -o custom-columns=NAME:.metadata.name,GPU:.status.allocatable.nvidia\\.com/gpu`."
+  - "Create a Deployment that requests `nvidia.com/gpu: 1` and scale it until a pod stays Pending. `kubectl describe pod` says why."
+  - "Pin a pod to the A100 nodes with `nodeSelector: {nvidia.com/gpu.product: NVIDIA-A100-SXM4-80GB}`, then ask for 9 GPUs and read the event."
+  - "Taint the L4 nodes with `kubectl taint nodes -l nvidia.com/gpu.product=NVIDIA-L4 dedicated=inference:NoSchedule` and see which pods can still land there."
+  - "Give team-a a ResourceQuota with `requests.nvidia.com/gpu: \"2\"` and watch what happens to its third GPU pod."
+resources:
+  - {title: "Schedule GPUs (Kubernetes documentation)", url: "https://kubernetes.io/docs/tasks/manage-gpus/scheduling-gpus/"}
+  - {title: "Taints and tolerations (Kubernetes documentation)", url: "https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/"}
+  - {title: "Assigning pods to nodes (Kubernetes documentation)", url: "https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/"}
+setup:
+  - setup/namespaces.yaml
+cluster:
+  nodes:
+    - {namePrefix: a100, count: 2, cpu: "96", memory: 1360Gi, gpus: 8, gpuProduct: NVIDIA-A100-SXM4-80GB}
+    - {namePrefix: l4, count: 2, cpu: "24", memory: 96Gi, gpus: 2, gpuProduct: NVIDIA-L4}
+    - {namePrefix: cpu, count: 2, cpu: "8", memory: 32Gi}

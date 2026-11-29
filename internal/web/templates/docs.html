@@ -1,0 +1,21 @@
+{{define "main"}}
+{{$d := .Data.Doc}}
+<div class="container docs-layout">
+  <nav class="docs-nav" aria-label="Documentation">
+    <a href="/docs" {{if eq $d.Slug ""}}aria-current="page"{{end}}>Overview</a>
+    {{range .Data.Docs}}<a href="/docs/{{.Slug}}" {{if eq $d.Slug .Slug}}aria-current="page"{{end}}>{{.Title}}</a>{{end}}
+    <a href="/resources">Resources</a>
+  </nav>
+  <article class="prose">
+    <h1>{{$d.Title}}</h1>
+    {{$d.HTML}}
+    <p class="edit muted small"><a href="{{edit $d.File}}">Edit this page on GitHub</a></p>
+  </article>
+  {{with $d.TOC}}
+  <aside class="toc" aria-label="On this page">
+    <h4>On this page</h4>
+    {{range .}}<a href="#{{.ID}}">{{.Title}}</a>{{end}}
+  </aside>
+  {{end}}
+</div>
+{{end}}

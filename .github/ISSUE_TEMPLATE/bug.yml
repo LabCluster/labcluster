@@ -1,0 +1,15 @@
+name: Bug report
+description: Something on the website, in a session or in a lab does not work as it should.
+labels: [bug]
+body:
+  - type: input
+    id: where
+    attributes: {label: Where, description: "Page URL or lab id, e.g. /labs/gpu-pod-pending"}
+    validations: {required: true}
+  - type: textarea
+    id: what
+    attributes: {label: What happened, description: What you did, what you expected, and what happened instead.}
+    validations: {required: true}
+  - type: textarea
+    id: extra
+    attributes: {label: Anything else, description: "Session id (shown in the workspace), screenshots, browser."}

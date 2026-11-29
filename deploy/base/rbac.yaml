@@ -1,0 +1,47 @@
+# The controller creates and deletes one namespace per learner session, with the
+# guardrails, control-plane pod, terminal pod and Services inside it.
+apiVersion: v1
+kind: ServiceAccount
+metadata: {name: labcluster-controller}
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata: {name: labcluster-web}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata: {name: labcluster-controller}
+rules:
+- apiGroups: [labcluster.dev]
+  resources: [labsessions, labsessions/status]
+  verbs: [get, list, watch, update, patch, delete]
+- apiGroups: [""]
+  resources: [namespaces]
+  verbs: [get, list, watch, create, patch, delete]
+- apiGroups: [""]
+  resources: [resourcequotas, limitranges, secrets, services, pods]
+  verbs: [get, list, watch, create, patch, update, delete]
+- apiGroups: [networking.k8s.io]
+  resources: [networkpolicies]
+  verbs: [get, list, watch, create, patch, update, delete]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata: {name: labcluster-controller}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: labcluster-controller}
+subjects: [{kind: ServiceAccount, name: labcluster-controller, namespace: labcluster-system}]
+---
+# The website only creates LabSessions and reads their status.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata: {name: labcluster-web}
+rules:
+- apiGroups: [labcluster.dev]
+  resources: [labsessions]
+  verbs: [get, list, watch, create, patch]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata: {name: labcluster-web}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: labcluster-web}
+subjects: [{kind: ServiceAccount, name: labcluster-web, namespace: labcluster-system}]

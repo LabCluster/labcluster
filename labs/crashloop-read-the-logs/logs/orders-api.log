@@ -1,0 +1,5 @@
+level=info msg="starting orders-api" version=1.4.2 commit=8f3a2c1
+level=info msg="loading configuration from environment"
+level=info msg="LOG_LEVEL=info"
+level=error msg="config: required variable DATABASE_URL is not set"
+level=fatal msg="refusing to start without a database; exiting with status 1"

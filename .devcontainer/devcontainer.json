@@ -1,0 +1,13 @@
+{
+  "name": "LabCluster",
+  "image": "mcr.microsoft.com/devcontainers/go:1.24-bookworm",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {}
+  },
+  "postCreateCommand": "make bins build",
+  "forwardPorts": [8080],
+  "portsAttributes": {"8080": {"label": "LabCluster", "onAutoForward": "openBrowser"}},
+  "customizations": {
+    "vscode": {"extensions": ["golang.go", "redhat.vscode-yaml"]}
+  }
+}

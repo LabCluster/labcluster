@@ -1,0 +1,27 @@
+{{define "main"}}
+<div class="container catalog">
+  <aside class="track-nav" aria-label="Tracks">
+    <h4>Tracks</h4>
+    <a href="/labs" {{if eq .Data.Track ""}}aria-current="page"{{end}}><span>All labs</span><em>{{.Data.All}}</em></a>
+    {{range .Data.Tracks}}
+      <a href="/labs?track={{.ID}}" class="{{if eq .Count 0}}is-empty{{end}}" {{if eq $.Data.Track .ID}}aria-current="page"{{end}}>
+        <span>{{.Title}}</span><em>{{.Count}}</em></a>
+    {{end}}
+    <a class="track-nav-cta" href="/playground">Just want a cluster? Open the playground →</a>
+  </aside>
+  <section>
+    {{if .Data.Current.ID}}<h1>{{.Data.Current.Title}}</h1><p class="lede-sm">{{.Data.Current.Blurb}}</p>
+    {{else}}<h1>Labs</h1><p class="lede-sm">Break/fix scenarios start from a failure you diagnose and fix. Guided labs walk you through a skill step by step.</p>{{end}}
+    <div class="card-grid">
+      {{range .Data.Labs}}{{template "labcard" (card . $.Data.Progress)}}{{end}}
+    </div>
+    {{if not .Data.Labs}}
+      <div class="card empty">
+        <h3>No labs in this track yet</h3>
+        <p class="muted">This track is waiting for its first lab. If you have debugged this kind of system in production, you are the right person to write it.</p>
+        <a class="btn btn-primary" href="/contribute">Write the first lab</a>
+      </div>
+    {{end}}
+  </section>
+</div>
+{{end}}

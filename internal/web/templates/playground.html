@@ -1,0 +1,25 @@
+{{define "main"}}
+<div class="page-head">
+  <div class="container">
+    <h1>Playground</h1>
+    <p class="lede-sm">A cluster of your own with GPU and CPU nodes. No goal, no grading, no wrong answers: try a
+      scheduling idea, rehearse a command you have only read about, or break something on purpose and watch what happens.</p>
+  </div>
+</div>
+<div class="container section-tight">
+  <div class="card-grid">
+    {{range .Data.Playgrounds}}
+    <div class="card lab-card">
+      <div class="lab-card-top"><span class="track-label">{{trackTitle .Track}}</span><span class="muted small">up to {{.TimeLimitMinutes}} min</span></div>
+      <h3>{{.Title}}</h3>
+      <p class="muted">{{.Summary}}</p>
+      <ul class="nodes small">{{range .Cluster.Nodes}}<li>{{.Count}} × {{.NamePrefix}} <span class="muted">{{.CPU}} CPU{{if .GPUs}} · {{.GPUs}} × {{if .GPUProduct}}{{.GPUProduct}}{{else}}GPU{{end}}{{end}}</span></li>{{end}}</ul>
+      <a class="btn btn-primary" href="/labs/{{.ID}}">Open</a>
+    </div>
+    {{else}}
+    <p class="muted">No playgrounds are configured on this instance.</p>
+    {{end}}
+  </div>
+  <p class="muted small">Playground sessions count towards your daily session limit and do not earn points.</p>
+</div>
+{{end}}

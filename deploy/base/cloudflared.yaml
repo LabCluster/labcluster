@@ -1,0 +1,25 @@
+# Cloudflare Tunnel: the cluster dials out to Cloudflare, so it needs no public IP, load
+# balancer or certificate. Cloudflare terminates TLS, caches /static/ and proxies the
+# terminal's WebSockets. Configure the public hostname in the Cloudflare dashboard to
+# point at http://labcluster-web.labcluster-system.svc.cluster.local:80.
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: cloudflared}
+spec:
+  replicas: 2
+  selector: {matchLabels: {app: cloudflared}}
+  template:
+    metadata: {labels: {app: cloudflared}}
+    spec:
+      automountServiceAccountToken: false
+      securityContext: {runAsNonRoot: true, runAsUser: 65532, seccompProfile: {type: RuntimeDefault}}
+      containers:
+      - name: cloudflared
+        image: cloudflare/cloudflared:2026.8.1
+        args: [tunnel, --no-autoupdate, --loglevel, info, --metrics, 0.0.0.0:2000, run]
+        env: [{name: TUNNEL_TOKEN, valueFrom: {secretKeyRef: {name: cloudflared, key: token}}}]
+        livenessProbe: {httpGet: {path: /ready, port: 2000}, failureThreshold: 1, initialDelaySeconds: 10, periodSeconds: 10}
+        resources:
+          requests: {cpu: 20m, memory: 32Mi}
+          limits: {cpu: 500m, memory: 128Mi}
+        securityContext: {allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: [ALL]}}

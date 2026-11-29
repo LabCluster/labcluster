@@ -1,0 +1,121 @@
+{{define "main"}}
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <p class="eyebrow">Free · open source · in your browser</p>
+      <h1>Learn Kubernetes and GPU infrastructure by fixing it.</h1>
+      <p class="lede">Every lab gives you a cluster of your own with something broken in it: a GPU pod that will not
+        schedule, a crash loop, a quota that deadlocks a rollout. Fix it with kubectl in the browser, get graded on the
+        spot, and climb the leaderboard.</p>
+      <div class="cta">
+        <a class="btn btn-primary btn-lg" href="/labs">Start a lab</a>
+        <a class="btn btn-secondary btn-lg" href="/playground">Open the playground</a>
+      </div>
+      <p class="muted small">Sign in with GitHub. No credit card, no paid tier, no install.</p>
+    </div>
+    <div class="term-mock" aria-label="Example lab session">
+      <div class="term-bar"><i></i><i></i><i></i><span>gpu-pod-pending</span></div>
+<pre><span class="p">$</span> kubectl -n inference get pods
+NAME                         READY   STATUS
+vllm-qwen-6d9c7b5f8-x2kqp    0/1     <span class="warn">Pending</span>
+
+<span class="p">$</span> kubectl -n inference describe pod vllm-qwen-6d9c7b5f8-x2kqp
+Events:
+  Warning  FailedScheduling  0/4 nodes are available:
+    1 node(s) didn't match Pod's node affinity/selector,
+    3 Insufficient nvidia.com/gpu.
+
+<span class="p">$</span> kubectl get nodes -o custom-columns=\
+    NODE:.metadata.name,GPU:.status.allocatable.nvidia\.com/gpu
+NODE          GPU
+cpu-node      &lt;none&gt;
+gpu-node-a    2
+gpu-node-b    2
+gpu-node-c    2</pre>
+      <div class="term-grade">
+        <span class="ok">✓</span> The vllm-qwen pod is Running
+        <span class="ok">✓</span> GPU request fits the node
+        <span class="ok">✓</span> 4 hidden checks passed <b>100 / 100</b>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="strip">
+  <div class="container strip-row">
+    <div><b>{{.Data.Labs}}</b><span>labs</span></div>
+    <div><b>{{len .Data.Tracks}}</b><span>learning tracks</span></div>
+    {{with .Data.Stats}}{{if .Sessions}}<div><b>{{.Sessions}}</b><span>sessions run</span></div>{{end}}{{end}}
+    <div><b>1</b><span>private cluster per learner</span></div>
+    <div><b>$0</b><span>to learners, always</span></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head"><h2>How it works</h2><p class="muted">One lab, one cluster, one clear goal.</p></div>
+    <ol class="steps">
+      <li><b>Pick a lab.</b> Each one starts from a realistic failure and states the goal and the rules: what you must fix, and what you must not touch.</li>
+      <li><b>Get your own cluster.</b> A Kubernetes API server, scheduler and controllers just for you, with GPU and CPU nodes, and kubectl in a browser terminal.</li>
+      <li><b>Grade when ready.</b> Checks run against your cluster and show what passes. Hidden checks catch shortcuts, like deleting the thing you were asked to fix.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-head"><h2>Learning tracks</h2><a href="/labs">All labs →</a></div>
+    <div class="track-grid">
+      {{range .Data.Tracks}}
+      <a class="card track-card {{if eq .Count 0}}is-empty{{end}}" href="/labs?track={{.ID}}">
+        <span class="track-num">{{trackNum .ID}}</span>
+        <h3>{{.Title}}</h3>
+        <p class="muted small">{{.Blurb}}</p>
+        <span class="small">{{if .Count}}{{.Count}} lab{{if ne .Count 1}}s{{end}}{{else}}Looking for authors{{end}}</span>
+      </a>
+      {{end}}
+    </div>
+  </div>
+</section>
+
+{{with .Data.Featured}}
+<section class="section">
+  <div class="container">
+    <div class="section-head"><h2>Start here</h2><a href="/labs">Browse the catalogue →</a></div>
+    <div class="card-grid">{{range .}}{{template "labcard" (card . nil)}}{{end}}</div>
+  </div>
+</section>
+{{end}}
+
+<section class="section section-alt">
+  <div class="container split">
+    <div>
+      <h2>Climb the leaderboard</h2>
+      <p class="muted">Every lab is worth points: 100 for beginner, 200 for intermediate, 300 for advanced, scaled by your best
+        score. Your profile shows what you have solved, so it doubles as proof of skill you can link to.</p>
+      <a class="btn btn-secondary" href="/leaderboard">See the full leaderboard</a>
+    </div>
+    <div class="card lb-mini">
+      {{with .Data.Top}}
+        <ol>{{range .}}<li><span class="rank">{{.Rank}}</span><a href="/u/{{.Login}}">{{template "avatar" .}}{{.Login}}</a><b>{{.Points}}</b></li>{{end}}</ol>
+      {{else}}
+        <p class="muted">No one has scored yet. Solve a lab and take first place.</p>
+      {{end}}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container contribute-band">
+    <div>
+      <h2>Know how a cluster breaks? Turn it into a lab.</h2>
+      <p class="muted">A lab is a folder in GitHub: a <code>lab.yaml</code>, the manifests that break things, and a script that
+        fixes them. Validate and test it on your laptop with one command, open a pull request, and your name goes on the lab.</p>
+    </div>
+    <div class="cta">
+      <a class="btn btn-primary" href="/contribute">Contribute a lab</a>
+      <a class="btn btn-secondary" href="/docs/writing-labs">Read the guide</a>
+    </div>
+  </div>
+</section>
+{{end}}

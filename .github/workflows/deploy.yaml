@@ -1,0 +1,44 @@
+# Roll out the images the release workflow just built for main. Needs a GitHub environment
+# named "production" with a KUBECONFIG secret (see docs/self-hosting.md). Add required
+# reviewers to that environment for a manual approval step.
+name: deploy
+on:
+  workflow_run:
+    workflows: [release]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: production
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-24.04
+    environment: production
+    env:
+      SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: "${{ env.SHA }}"}
+      - uses: azure/setup-kubectl@v4
+        with: {version: v1.34.2}
+      - name: Pin the overlay to this commit's images
+        working-directory: deploy/overlays/production
+        run: |
+          owner=${GITHUB_REPOSITORY_OWNER,,}
+          tag=sha-$SHA
+          sed -i -E "s|^( *newName: ).*|\1ghcr.io/$owner/labcluster|; s|^( *newTag: ).*|\1$tag|" kustomization.yaml
+          printf 'LABCLUSTER_IMAGE=ghcr.io/%s/labcluster:%s\nLABCLUSTER_TERMINAL_IMAGE=ghcr.io/%s/labcluster-terminal:%s\n' \
+            "$owner" "$tag" "$owner" "$tag" > release.env
+          kubectl kustomize . | grep -E '^\s+image:'
+      - name: Apply
+        env: {KUBECONFIG_DATA: "${{ secrets.KUBECONFIG }}"}
+        run: |
+          umask 077 && printf '%s' "$KUBECONFIG_DATA" > "$RUNNER_TEMP/kubeconfig"
+          export KUBECONFIG="$RUNNER_TEMP/kubeconfig"
+          kubectl apply -k deploy/overlays/production
+          kubectl -n labcluster-system rollout status deploy/labcluster-web --timeout=5m
+          kubectl -n labcluster-system rollout status deploy/labcluster-controller --timeout=5m

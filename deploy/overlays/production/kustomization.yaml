@@ -1,0 +1,14 @@
+# Production. The deploy workflow pins the images to the commit it built
+# (`kustomize edit set image` + release.env); edit config.env by hand.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../../base
+images:
+  - name: labcluster
+    newName: ghcr.io/labcluster/labcluster
+    newTag: latest
+configMapGenerator:
+  - name: labcluster-config
+    namespace: labcluster-system
+    envs: [config.env, release.env]

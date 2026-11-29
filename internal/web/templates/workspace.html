@@ -1,0 +1,62 @@
+{{define "bodyclass"}}ws{{end}}
+{{define "footer"}}<!-- the workspace fills the window: no footer -->{{end}}
+{{define "main"}}
+{{$l := .Data.Lab}}
+<div class="ws-head" id="ws" data-session="{{.Data.Session.ID}}" data-hints="{{.Data.HintsJSON}}" data-playground="{{$l.IsPlayground}}">
+  <div>
+    <nav class="crumbs" aria-label="Breadcrumb">{{if $l.IsPlayground}}<a href="/playground">Playground</a>{{else}}<a href="/labs/{{$l.ID}}">{{trackTitle $l.Track}}</a>{{end}}</nav>
+    <h1>{{$l.Title}}</h1>
+  </div>
+  <div class="actions">
+    <span id="timer" class="timer" aria-live="off">—</span>
+    {{if not $l.IsPlayground}}
+    <button id="btn-hint" class="btn btn-secondary" {{if not $l.Hints}}disabled{{end}}>Hint</button>
+    <button id="btn-grade" class="btn btn-primary" disabled>Grade</button>
+    {{end}}
+    <button id="btn-finish" class="btn btn-secondary" disabled>Finish</button>
+  </div>
+</div>
+<div class="workspace">
+  <aside class="ws-side">
+    <h5>Goal</h5>
+    <p class="goal">{{code $l.Goal}}</p>
+    {{if $l.IsPlayground}}
+      <h5>Ideas to try</h5>
+      <ol class="hints">{{range $l.Hints}}<li>{{code .}}</li>{{end}}</ol>
+    {{else}}
+      <h5>Checks</h5>
+      <ul class="checks" id="checks">
+        {{range visibleChecks $l}}<li data-id="{{.ID}}"><i class="ci"></i><span>{{.Title}}</span><small class="msg"></small></li>{{end}}
+        {{range seq (hiddenCount $l)}}<li class="muted hidden-row"><i class="ci ci-hidden">?</i><span>Hidden check</span></li>{{end}}
+      </ul>
+      <div id="score" class="score" aria-live="polite"></div>
+      <h5>Hints <span id="hintcount" class="muted">0 of {{len $l.Hints}} used</span></h5>
+      <ol id="hints" class="hints"></ol>
+      {{with $l.InProduction}}<h5>In production</h5><ul class="prod small">{{range .}}<li>{{code .}}</li>{{end}}</ul>{{end}}
+    {{end}}
+    {{with $l.Resources}}<h5>Further reading</h5><ul class="resources small">{{range .}}<li><a href="{{.URL}}" target="_blank" rel="noopener">{{.Title}}</a></li>{{end}}</ul>{{end}}
+    <p class="tiny muted">Session {{.Data.Session.ID}}</p>
+  </aside>
+  <section class="term">
+    <div class="termbar"><b>{{$l.ID}}</b> · your own cluster · kubectl is ready · deleted when the session ends</div>
+    <iframe id="term" title="Terminal" src="about:blank"></iframe>
+  </section>
+</div>
+
+<div id="prov" class="modal" hidden>
+  <div class="card modal-card" role="dialog" aria-labelledby="prov-title">
+    <div class="row"><h2 id="prov-title">Starting your cluster</h2><span id="prov-t" class="mono big">0.0 s</span></div>
+    <ol id="steps" class="steps-live"></ol>
+    <p id="prov-msg" class="err"></p>
+  </div>
+</div>
+<div id="ended" class="modal" hidden>
+  <div class="card modal-card center" role="dialog" aria-labelledby="ended-title">
+    <h2 id="ended-title">Session finished</h2>
+    <div id="ended-score" class="bigscore"></div>
+    <p id="ended-body" class="muted"></p>
+    <p class="cta center"><a class="btn btn-primary" href="/labs">More labs</a> <a class="btn btn-secondary" href="/me">Your profile</a></p>
+  </div>
+</div>
+{{end}}
+{{define "scripts"}}<script src="{{asset "session.js"}}" defer></script>{{end}}

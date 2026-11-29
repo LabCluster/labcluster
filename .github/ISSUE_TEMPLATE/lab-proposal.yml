@@ -1,0 +1,30 @@
+name: Lab proposal
+description: Propose a lab, whether or not you plan to write it yourself.
+labels: [lab-proposal]
+body:
+  - type: input
+    id: title
+    attributes: {label: Working title}
+    validations: {required: true}
+  - type: dropdown
+    id: track
+    attributes:
+      label: Track
+      options: [Foundations, Kubernetes internals, GPU infrastructure & scheduling, Serving & inference, Observability, Platform & cost, Security, Distributed workloads]
+    validations: {required: true}
+  - type: textarea
+    id: failure
+    attributes: {label: The failure, description: "What breaks, and where you have seen it happen (an incident, a blog post, your own work)."}
+    validations: {required: true}
+  - type: textarea
+    id: fix
+    attributes: {label: The fix and the rules, description: "What a learner should do, and what they must not change to get there."}
+    validations: {required: true}
+  - type: textarea
+    id: sources
+    attributes: {label: Sources, description: Links to official documentation that back up the scenario.}
+  - type: checkboxes
+    id: author
+    attributes:
+      label: Authoring
+      options: [{label: I would like to write this lab myself}]

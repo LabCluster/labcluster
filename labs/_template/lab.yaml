@@ -1,0 +1,57 @@
+# Lab template. `make new-lab ID=<id> TRACK=<track>` copies this directory to labs/<id>.
+# Every field is documented in docs/writing-labs.md. Delete these comments when you are done.
+id: my-new-lab
+title: A short, specific title
+summary: One sentence (at most 160 characters) that tells a learner what breaks.
+track: 0-foundations                  # see docs/writing-labs.md for the list
+format: scenario                      # flow | scenario | timed-scenario | capstone | playground
+difficulty: beginner                  # beginner (100 points) | intermediate (200) | advanced (300)
+estimatedMinutes: 15
+timeLimitMinutes: 30                  # at most 60
+authors: [your-github-username]
+goal: >-
+  What is broken, what "fixed" means, and the rules: what the learner must not change.
+inProduction:
+  - "What is different, or worth checking, on a real cluster."
+  - "A second line."
+  - "A third line."
+hints:
+  - "Where to look first."
+  - "What to look for."
+  - "What to change, without the exact command."
+resources:
+  - {title: "The official documentation page for the concept", url: "https://kubernetes.io/docs/"}
+setup:
+  - setup/namespace.yaml              # the healthy starting state
+faults:
+  - faults/deployment.yaml            # the failure
+solution:
+  - solution/fix.sh                   # what a learner would do; CI runs it
+cluster:
+  nodes:
+    - {namePrefix: worker, count: 2, cpu: "4", memory: 16Gi}
+    # - {namePrefix: gpu, count: 2, cpu: "24", memory: 96Gi, gpus: 2, gpuProduct: NVIDIA-L4}
+checks:
+  - id: app-running
+    title: The web Deployment has 2 available replicas
+    points: 70
+    kube:
+      apiVersion: apps/v1
+      kind: Deployment
+      namespace: demo
+      name: web
+      jsonPath: '{.status.availableReplicas}'
+      op: equals
+      value: "2"
+  - id: replicas-unchanged
+    title: Replica count unchanged (2)
+    points: 30
+    hidden: true                      # revealed only when the learner grades
+    kube:
+      apiVersion: apps/v1
+      kind: Deployment
+      namespace: demo
+      name: web
+      jsonPath: '{.spec.replicas}'
+      op: equals
+      value: "2"

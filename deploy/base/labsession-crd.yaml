@@ -1,0 +1,53 @@
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  name: labsessions.labcluster.dev
+spec:
+  group: labcluster.dev
+  scope: Cluster
+  names:
+    kind: LabSession
+    listKind: LabSessionList
+    plural: labsessions
+    singular: labsession
+    shortNames: [ls]
+  versions:
+  - name: v1alpha1
+    served: true
+    storage: true
+    subresources:
+      status: {}
+    additionalPrinterColumns:
+    - {name: Lab, type: string, jsonPath: .spec.lab}
+    - {name: User, type: string, jsonPath: .spec.user}
+    - {name: Phase, type: string, jsonPath: .status.phase}
+    - {name: Score, type: integer, jsonPath: .status.grade.score}
+    - {name: Expires, type: string, jsonPath: .status.expiresAt}
+    - {name: Age, type: date, jsonPath: .metadata.creationTimestamp}
+    schema:
+      openAPIV3Schema:
+        type: object
+        required: [spec]
+        properties:
+          apiVersion: {type: string}
+          kind: {type: string}
+          metadata: {type: object}
+          spec:
+            type: object
+            required: [lab, user, userID, timeLimitMinutes]
+            properties:
+              lab: {type: string, maxLength: 50}
+              user: {type: string, maxLength: 64}
+              userID: {type: string, maxLength: 32}
+              timeLimitMinutes: {type: integer, minimum: 5, maximum: 60}
+              graceMinutes: {type: integer, minimum: 0, maximum: 10}
+              gradeRequests: {type: integer, minimum: 0}
+              finish: {type: boolean}
+            x-kubernetes-validations:
+            - rule: self.lab == oldSelf.lab && self.userID == oldSelf.userID
+              message: lab and userID are immutable
+            - rule: "!has(oldSelf.finish) || !oldSelf.finish || self.finish"
+              message: a finished session cannot be resumed
+          status:
+            type: object
+            x-kubernetes-preserve-unknown-fields: true

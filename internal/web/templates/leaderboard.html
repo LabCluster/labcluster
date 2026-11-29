@@ -1,0 +1,36 @@
+{{define "main"}}
+<div class="page-head">
+  <div class="container">
+    <h1>Leaderboard</h1>
+    <p class="lede-sm">Points come from your best score on each lab: 100 for a beginner lab, 200 for intermediate, 300 for
+      advanced, scaled by the share of checks you passed. Retrying a lab can only raise your score.</p>
+  </div>
+</div>
+<div class="container section-tight">
+  <div class="tabs" role="tablist">
+    <a role="tab" href="/leaderboard" {{if eq .Data.Period "all"}}aria-selected="true"{{end}}>All time</a>
+    <a role="tab" href="/leaderboard?period=30d" {{if eq .Data.Period "30d"}}aria-selected="true"{{end}}>Last 30 days</a>
+  </div>
+  {{with .Data.Mine}}<p class="note">You are <b>#{{.Rank}}</b> all time with <b>{{.Points}}</b> points and {{.Completed}} lab{{if ne .Completed 1}}s{{end}} solved.</p>{{end}}
+  {{if .Data.Rows}}
+  <div class="card table-card">
+    <table class="lb">
+      <thead><tr><th scope="col">Rank</th><th scope="col">Learner</th><th scope="col">Solved</th><th scope="col">Points</th></tr></thead>
+      <tbody>
+      {{range .Data.Rows}}
+        <tr {{if $.User}}{{if eq .UserID $.User.ID}}class="is-me"{{end}}{{end}}>
+          <td class="rank">{{.Rank}}</td>
+          <td><a class="lb-user" href="/u/{{.Login}}">{{template "avatar" .}}<span>{{if .Name}}{{.Name}} <span class="muted">@{{.Login}}</span>{{else}}@{{.Login}}{{end}}</span></a></td>
+          <td>{{.Completed}}</td>
+          <td><b>{{.Points}}</b></td>
+        </tr>
+      {{end}}
+      </tbody>
+    </table>
+  </div>
+  {{else}}
+  <div class="card empty"><h3>No scores yet</h3><p class="muted">Solve a lab to put your name at the top.</p><a class="btn btn-primary" href="/labs">Browse labs</a></div>
+  {{end}}
+  <p class="muted small">Only public profiles are listed. You can hide yours from your profile page.</p>
+</div>
+{{end}}

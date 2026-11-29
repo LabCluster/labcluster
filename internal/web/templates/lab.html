@@ -1,0 +1,77 @@
+{{define "main"}}
+{{$l := .Data.Lab}}
+<div class="page-head">
+  <div class="container">
+    <nav class="crumbs" aria-label="Breadcrumb">{{if $l.IsPlayground}}<a href="/playground">Playground</a>{{else}}<a href="/labs">Labs</a> / <a href="/labs?track={{$l.Track}}">{{trackTitle $l.Track}}</a>{{end}}</nav>
+    <h1>{{$l.Title}}</h1>
+    <p class="lede-sm">{{$l.Summary}}</p>
+    <div class="chips">
+      {{template "difficulty" $l.Difficulty}}
+      <span class="chip">{{formatName $l.Format}}</span>
+      {{if $l.StartsBroken}}<span class="chip chip-warn">Starts broken</span>{{end}}
+      <span class="chip">{{$l.EstimatedMinutes}} min</span>
+      {{if not $l.IsPlayground}}<span class="chip">{{$l.Points}} points</span>{{end}}
+    </div>
+  </div>
+</div>
+<div class="container lab-layout">
+  <article class="lab-body">
+    <h2>Goal</h2>
+    <p class="goal">{{code $l.Goal}}</p>
+
+    {{if not $l.IsPlayground}}
+    <h2>How it is graded</h2>
+    <ul class="checks">
+      {{range visibleChecks $l}}<li><i class="ci"></i><span>{{.Title}}</span><em>{{.Points}} pts</em></li>{{end}}
+      {{with hiddenCount $l}}<li class="muted"><i class="ci ci-hidden">?</i><span>{{.}} hidden check{{if ne . 1}}s{{end}}, revealed when you grade. They make sure the fix keeps to the rules in the goal.</span></li>{{end}}
+    </ul>
+    {{end}}
+
+    <h2>Your cluster</h2>
+    <ul class="nodes">
+      {{range $l.Cluster.Nodes}}
+      <li><b>{{.Count}} × {{.NamePrefix}}</b> <span class="muted">{{.CPU}} CPU · {{.Memory}}{{if .GPUs}} · {{.GPUs}} × {{if .GPUProduct}}{{.GPUProduct}}{{else}}GPU{{end}}{{end}}{{range .Taints}} · taint {{.Key}}{{end}}</span></li>
+      {{end}}
+    </ul>
+
+    {{with $l.InProduction}}
+    <h2>In production</h2>
+    <ul class="prod">{{range .}}<li>{{code .}}</li>{{end}}</ul>
+    {{end}}
+
+    {{with $l.Resources}}
+    <h2>Further reading</h2>
+    <ul class="resources">{{range .}}<li><a href="{{.URL}}" rel="noopener">{{.Title}}</a></li>{{end}}</ul>
+    {{end}}
+
+    {{with $l.Authors}}
+    <p class="authors muted">Written by {{range $i, $a := .}}{{if $i}}, {{end}}<a href="https://github.com/{{$a}}" rel="noopener">@{{$a}}</a>{{end}}.
+      <a href="{{$.RepoURL}}/tree/main/labs/{{$l.ID}}">View the source</a>.</p>
+    {{else}}
+    <p class="authors muted"><a href="{{$.RepoURL}}/tree/main/labs/{{$l.ID}}">View this lab's source on GitHub</a>.</p>
+    {{end}}
+  </article>
+
+  <aside class="card side-card">
+    <h3>{{if $l.IsPlayground}}Start the playground{{else}}Start this lab{{end}}</h3>
+    <dl>
+      <dt>Time limit</dt><dd>{{$l.TimeLimitMinutes}} min (+{{.Data.Grace}} grace)</dd>
+      {{if .User}}
+      <dt>Sessions today</dt><dd>{{.Data.Today}} / {{.Data.Limits.PerUserPerDay}}</dd>
+      <dt>Slots in use</dt><dd>{{.Data.Global}} / {{.Data.Limits.GlobalConcurrent}}</dd>
+      {{with .Data.Progress}}{{if .Max}}<dt>Your best</dt><dd>{{.Best}} / {{.Max}}{{if .Completed}} ✓{{end}}</dd>{{end}}{{end}}
+      {{end}}
+    </dl>
+    {{if .User}}
+      {{if .Data.ActiveSession}}
+        <a class="btn btn-primary wide" href="/s/{{.Data.ActiveSession.ID}}">Return to your running session</a>
+      {{else}}
+        <form method="post" action="/labs/{{$l.ID}}/start"><button class="btn btn-primary wide">Start session</button></form>
+      {{end}}
+    {{else}}
+      <a class="btn btn-primary wide" href="/auth/github/login?next=/labs/{{$l.ID}}">Sign in to start</a>
+    {{end}}
+    <p class="muted small">Your cluster is created for this session and deleted when it ends. Only your score is kept.</p>
+  </aside>
+</div>
+{{end}}

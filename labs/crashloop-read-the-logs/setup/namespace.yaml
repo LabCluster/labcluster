@@ -1,0 +1,23 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: shop
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: orders-db
+  namespace: shop
+  labels: {app: orders-api}
+type: Opaque
+stringData:
+  url: postgres://orders:s3cr3t@orders-db.shop.svc:5432/orders?sslmode=require
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: orders-api
+  namespace: shop
+spec:
+  selector: {app: orders-api}
+  ports: [{name: http, port: 80, targetPort: 8080}]

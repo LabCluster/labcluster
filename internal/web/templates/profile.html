@@ -1,0 +1,51 @@
+{{define "main"}}
+{{$p := .Data.Profile}}
+<div class="page-head">
+  <div class="container profile-head">
+    {{if $p.AvatarURL}}<img class="avatar avatar-xl" src="{{avatarURL $p.AvatarURL}}" alt="" width="96" height="96">{{else}}<span class="avatar avatar-xl avatar-letter">{{slice $p.Login 0 1}}</span>{{end}}
+    <div>
+      <h1>{{if $p.Name}}{{$p.Name}}{{else}}@{{$p.Login}}{{end}}</h1>
+      <p class="muted"><a href="https://github.com/{{$p.Login}}" rel="noopener">@{{$p.Login}} on GitHub</a> · joined {{date $p.CreatedAt}}</p>
+    </div>
+    <div class="profile-stats">
+      {{with .Data.Standing}}
+        <div><b>#{{.Rank}}</b><span>rank</span></div><div><b>{{.Points}}</b><span>points</span></div><div><b>{{.Completed}}</b><span>solved</span></div>
+      {{else}}
+        <div><b>0</b><span>points</span></div>
+      {{end}}
+    </div>
+  </div>
+</div>
+<div class="container section-tight">
+  {{if .Data.Self}}
+    {{with .Data.Active}}<p class="note">You have a session running: <a href="/s/{{.ID}}">return to it</a>.</p>{{end}}
+    <form method="post" action="/me/visibility" class="card visibility">
+      {{if $p.Public}}
+        <p><b>Your profile is public.</b> It is listed on the leaderboard and anyone can see this page.</p>
+        <input type="hidden" name="public" value="false"><button class="btn btn-secondary btn-sm">Make it private</button>
+      {{else}}
+        <p><b>Your profile is private.</b> Only you can see this page and you are not on the leaderboard.</p>
+        <input type="hidden" name="public" value="true"><button class="btn btn-secondary btn-sm">Make it public</button>
+      {{end}}
+    </form>
+  {{end}}
+
+  <h2>Solved</h2>
+  {{with .Data.Done}}
+    <div class="card table-card"><table>
+      <thead><tr><th scope="col">Lab</th><th scope="col">Track</th><th scope="col">Difficulty</th><th scope="col">Score</th><th scope="col">Points</th></tr></thead>
+      <tbody>{{range .}}<tr><td><a href="/labs/{{.Lab.ID}}">{{.Lab.Title}}</a></td><td>{{trackTitle .Lab.Track}}</td><td>{{template "difficulty" .Lab.Difficulty}}</td><td>{{.Progress.Best}} / {{.Progress.Max}}</td><td><b>{{.Earned}}</b></td></tr>{{end}}</tbody>
+    </table></div>
+  {{else}}
+    <p class="muted">Nothing solved yet{{if $.Data.Self}}. <a href="/labs">Pick a lab</a>{{end}}.</p>
+  {{end}}
+
+  {{with .Data.Tried}}
+  <h2>In progress</h2>
+  <div class="card table-card"><table>
+    <thead><tr><th scope="col">Lab</th><th scope="col">Best score</th><th scope="col">Attempts</th></tr></thead>
+    <tbody>{{range .}}<tr><td><a href="/labs/{{.Lab.ID}}">{{.Lab.Title}}</a></td><td>{{.Progress.Best}} / {{.Progress.Max}}</td><td>{{.Progress.Attempts}}</td></tr>{{end}}</tbody>
+  </table></div>
+  {{end}}
+</div>
+{{end}}

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{if .Title}}{{.Title}} · LabCluster{{else}}LabCluster · Kubernetes and GPU labs{{end}}</title>
+{{with .Description}}<meta name="description" content="{{.}}">{{end}}
+{{if .PublicURL}}<link rel="canonical" href="{{.PublicURL}}{{.Path}}">{{end}}
+<meta property="og:site_name" content="LabCluster">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{if .Title}}{{.Title}} · {{end}}LabCluster">
+{{with .Description}}<meta property="og:description" content="{{.}}">{{end}}
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0f172a">
+<link rel="icon" href="{{asset "favicon.svg"}}" type="image/svg+xml">
+<link rel="stylesheet" href="{{asset "app.css"}}">
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/auth/*","/s/*","/api/*"]}}]},"eagerness":"moderate"}]}</script>
+</head>
+<body class="{{block "bodyclass" .}}{{end}}">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-row">
+    <a class="brand" href="/" aria-label="LabCluster home"><img src="{{asset "favicon.svg"}}" alt="" width="28" height="28"><span class="brand-name">LabCluster</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="/labs" {{if eq .Nav "labs"}}aria-current="page"{{end}}>Labs</a>
+      <a href="/playground" {{if eq .Nav "playground"}}aria-current="page"{{end}}>Playground</a>
+      <a href="/leaderboard" {{if eq .Nav "leaderboard"}}aria-current="page"{{end}}>Leaderboard</a>
+      <a href="/docs" {{if eq .Nav "docs"}}aria-current="page"{{end}}>Docs</a>
+      <a href="/contribute" {{if eq .Nav "contribute"}}aria-current="page"{{end}}>Contribute</a>
+      <a href="/about" {{if eq .Nav "about"}}aria-current="page"{{end}}>About</a>
+    </nav>
+    <details class="mnav"><summary>Menu</summary>
+      <a href="/labs">Labs</a><a href="/playground">Playground</a><a href="/leaderboard">Leaderboard</a>
+      <a href="/docs">Docs</a><a href="/contribute">Contribute</a><a href="/about">About</a>
+    </details>
+    <div class="who">
+      <a class="icon-link" href="{{.RepoURL}}" aria-label="Source code on GitHub">{{template "github-icon"}}</a>
+      {{if .User}}
+        <a class="me" href="/u/{{.User.Login}}">{{template "avatar" .User}}<span>{{.User.Login}}</span></a>
+        <form method="post" action="/auth/logout"><button class="link">Sign out</button></form>
+      {{else if .DevMode}}
+        <form method="post" action="/auth/dev" class="devlogin">
+          <input name="login" placeholder="any username" aria-label="Dev username" required>
+          <input type="hidden" name="next" value="{{.Path}}">
+          <button class="btn btn-primary btn-sm">Dev sign-in</button>
+        </form>
+      {{else}}
+        <a class="btn btn-dark btn-sm" href="/auth/github/login?next={{.Path}}">{{template "github-icon"}} Sign in</a>
+      {{end}}
+    </div>
+  </div>
+</header>
+{{with .Flash}}<div class="flash" role="status"><div class="container">{{.}}</div></div>{{end}}
+<div id="main">{{block "main" .}}{{end}}</div>
+{{block "footer" .}}
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <a class="brand" href="/"><img src="{{asset "favicon.svg"}}" alt="" width="24" height="24"> LabCluster</a>
+      <p class="muted">Free, hands-on labs for Kubernetes and GPU infrastructure. Open source under Apache-2.0; lab content under CC BY 4.0.</p>
+    </div>
+    <div><h4>Learn</h4><a href="/labs">Labs</a><a href="/playground">Playground</a><a href="/leaderboard">Leaderboard</a><a href="/resources">Resources</a></div>
+    <div><h4>Build</h4><a href="/contribute">Contribute</a><a href="/docs/writing-labs">Write a lab</a><a href="/docs/how-it-works">How it works</a><a href="{{.RepoURL}}">GitHub</a></div>
+    <div><h4>Project</h4><a href="/about">About</a><a href="/docs/security">Security</a><a href="{{.RepoURL}}/issues">Report an issue</a></div>
+  </div>
+</footer>
+{{end}}
+{{block "scripts" .}}{{end}}
+</body>
+</html>
+
+{{define "github-icon"}}<svg class="gh" viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/></svg>{{end}}
+
+{{define "avatar"}}{{if .AvatarURL}}<img class="avatar" src="{{avatarURL .AvatarURL}}" alt="" width="28" height="28" loading="lazy">{{else}}<span class="avatar avatar-letter" aria-hidden="true">{{slice .Login 0 1}}</span>{{end}}{{end}}
+
+{{define "difficulty"}}{{with .}}<span class="chip chip-{{.}}">{{title (print .)}}</span>{{end}}{{end}}
+
+{{define "labcard"}}
+<a class="card lab-card" href="/labs/{{.Lab.ID}}">
+  <div class="lab-card-top"><span class="track-label">{{trackTitle .Lab.Track}}</span><span class="muted small">{{.Lab.EstimatedMinutes}} min</span></div>
+  <h3>{{.Lab.Title}}</h3>
+  <p class="muted">{{.Lab.Summary}}</p>
+  <div class="chips">
+    {{template "difficulty" .Lab.Difficulty}}
+    <span class="chip">{{formatName .Lab.Format}}</span>
+    {{if .Lab.StartsBroken}}<span class="chip chip-warn">Starts broken</span>{{end}}
+    {{with .Progress}}{{if .Max}}{{if .Completed}}<span class="chip chip-done">Solved</span>{{else}}<span class="chip">Best {{.Best}}/{{.Max}}</span>{{end}}{{end}}{{end}}
+  </div>
+</a>
+{{end}}

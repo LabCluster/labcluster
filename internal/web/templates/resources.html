@@ -1,0 +1,9 @@
+{{define "main"}}
+<div class="page-head"><div class="container"><h1>{{.Data.Title}}</h1></div></div>
+<div class="container docs-layout docs-layout-wide">
+  <article class="prose resources-page">{{.Data.HTML}}
+    <p class="edit muted small">Know a better source? <a href="{{edit .Data.File}}">Suggest an edit on GitHub</a>.</p>
+  </article>
+  {{with .Data.TOC}}<aside class="toc" aria-label="On this page"><h4>Topics</h4>{{range .}}<a href="#{{.ID}}">{{.Title}}</a>{{end}}</aside>{{end}}
+</div>
+{{end}}

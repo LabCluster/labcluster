@@ -1,0 +1,25 @@
+# The fault: the manifest was written for a 4×L4 node (g2-standard-48); this cluster's nodes have 2 each.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: vllm-qwen
+  namespace: inference
+  labels: {app: vllm-qwen}
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: vllm-qwen}
+  template:
+    metadata:
+      labels: {app: vllm-qwen}
+    spec:
+      nodeSelector:
+        nvidia.com/gpu.product: NVIDIA-L4
+      containers:
+      - name: vllm
+        image: vllm/vllm-openai:v0.11.0
+        args: ["--model", "Qwen/Qwen2.5-7B-Instruct", "--tensor-parallel-size", "4"]
+        ports: [{containerPort: 8000, name: http}]
+        resources:
+          requests: {cpu: "2", memory: 8Gi}
+          limits: {cpu: "4", memory: 16Gi, nvidia.com/gpu: "4"}
