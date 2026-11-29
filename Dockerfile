@@ -3,7 +3,7 @@
 # each session's control-plane host, plus the labs and the pinned Kubernetes binaries a
 # session control plane runs. Built and pushed by .github/workflows/release.yaml.
 
-FROM golang:1.24-bookworm AS build
+FROM golang:1.27-bookworm AS build
 WORKDIR /src
 COPY go.mod go.sum ./
 RUN go mod download
